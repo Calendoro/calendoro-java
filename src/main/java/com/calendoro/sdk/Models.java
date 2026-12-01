@@ -9615,6 +9615,8 @@ public final class Models {
         public ImportsRunDtoCounts bookings(Long v) { this.bookings = v; return this; }
         @JsonProperty("contacts") public Long contacts;
         public ImportsRunDtoCounts contacts(Long v) { this.contacts = v; return this; }
+        @JsonProperty("users") public Long users;
+        public ImportsRunDtoCounts users(Long v) { this.users = v; return this; }
         @JsonProperty("routingForms") public Long routingForms;
         public ImportsRunDtoCounts routingForms(Long v) { this.routingForms = v; return this; }
         @JsonProperty("webhooks") public Long webhooks;
@@ -9715,6 +9717,10 @@ public final class Models {
         public ImportsV2RequestOptions fireWebhooks(Boolean v) { this.fireWebhooks = v; return this; }
         @JsonProperty("createLinkAliases") public Boolean createLinkAliases;
         public ImportsV2RequestOptions createLinkAliases(Boolean v) { this.createLinkAliases = v; return this; }
+        @JsonProperty("businessIds") public java.util.List<String> businessIds;
+        public ImportsV2RequestOptions businessIds(java.util.List<String> v) { this.businessIds = v; return this; }
+        @JsonProperty("userMatch") public String userMatch;
+        public ImportsV2RequestOptions userMatch(String v) { this.userMatch = v; return this; }
     }
 
     public static final class ImportsV2StartDto {
