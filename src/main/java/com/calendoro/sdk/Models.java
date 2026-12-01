@@ -1646,17 +1646,8 @@ public final class Models {
         public AppsHookEnvelopeDto type(String v) { this.type = v; return this; }
         @JsonProperty("createdAt") public String createdAt;
         public AppsHookEnvelopeDto createdAt(String v) { this.createdAt = v; return this; }
-        @JsonProperty("data") public Models.AppsHookEnvelopeDtoData data;
-        public AppsHookEnvelopeDto data(Models.AppsHookEnvelopeDtoData v) { this.data = v; return this; }
-    }
-
-    public static final class AppsHookEnvelopeDtoData {
-        @JsonProperty("booking") public Models.BookingDto booking;
-        public AppsHookEnvelopeDtoData booking(Models.BookingDto v) { this.booking = v; return this; }
-        @JsonProperty("previousStartAt") public String previousStartAt;
-        public AppsHookEnvelopeDtoData previousStartAt(String v) { this.previousStartAt = v; return this; }
-        @JsonProperty("cancelledBy") public String cancelledBy;
-        public AppsHookEnvelopeDtoData cancelledBy(String v) { this.cancelledBy = v; return this; }
+        @JsonProperty("data") public java.util.Map<String, Object> data;
+        public AppsHookEnvelopeDto data(java.util.Map<String, Object> v) { this.data = v; return this; }
     }
 
     public static final class AppsHookSamplesResponse {
@@ -1798,6 +1789,16 @@ public final class Models {
         public AppsPutWeatherRequest units(String v) { this.units = v; return this; }
     }
 
+    public static final class AppsSearchContactsResponse {
+        @JsonProperty("data") public java.util.List<Models.ContactsContactDto> data;
+        public AppsSearchContactsResponse data(java.util.List<Models.ContactsContactDto> v) { this.data = v; return this; }
+        /**
+         * Pass as `cursor` to get the next page; null on the last page.
+         */
+        @JsonProperty("nextCursor") public String nextCursor;
+        public AppsSearchContactsResponse nextCursor(String v) { this.nextCursor = v; return this; }
+    }
+
     public static final class AppsSlackChannelOptionDto {
         @JsonProperty("id") public String id;
         public AppsSlackChannelOptionDto id(String v) { this.id = v; return this; }
@@ -1867,6 +1868,8 @@ public final class Models {
         public AppsSubscribedHookDto createdAt(String v) { this.createdAt = v; return this; }
         @JsonProperty("secret") public String secret;
         public AppsSubscribedHookDto secret(String v) { this.secret = v; return this; }
+        @JsonProperty("expiresAt") public Object expiresAt;
+        public AppsSubscribedHookDto expiresAt(Object v) { this.expiresAt = v; return this; }
     }
 
     public static final class AppsTrackingDto {
@@ -2183,6 +2186,21 @@ public final class Models {
         @JsonProperty("invitee") public Models.BookingDtoInvitee invitee;
         public BookingDto invitee(Models.BookingDtoInvitee v) { this.invitee = v; return this; }
         /**
+         * Your own id for this booking, unique per event type.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public BookingDto externalId(String v) { this.externalId = v; return this; }
+        /**
+         * Your own flat key/value data.
+         */
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public BookingDto metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
+        /**
+         * Only `going` takes a seat.
+         */
+        @JsonProperty("rsvpStatus") public String rsvpStatus;
+        public BookingDto rsvpStatus(String v) { this.rsvpStatus = v; return this; }
+        /**
          * Booking question answers by question id. A file question's answer is its upload id.
          */
         @JsonProperty("answers") public java.util.Map<String, String> answers;
@@ -2234,8 +2252,13 @@ public final class Models {
     public static final class BookingDtoInvitee {
         @JsonProperty("name") public String name;
         public BookingDtoInvitee name(String v) { this.name = v; return this; }
+        /**
+         * Empty for an RSVP booked with `invitee.externalId` only.
+         */
         @JsonProperty("email") public String email;
         public BookingDtoInvitee email(String v) { this.email = v; return this; }
+        @JsonProperty("externalId") public String externalId;
+        public BookingDtoInvitee externalId(String v) { this.externalId = v; return this; }
     }
 
     public static final class BookingDtoRescheduleRequest {
@@ -2577,6 +2600,58 @@ public final class Models {
         public CalendarConnectionDtoCalendarsItem primary(Boolean v) { this.primary = v; return this; }
         @JsonProperty("timeZone") public String timeZone;
         public CalendarConnectionDtoCalendarsItem timeZone(String v) { this.timeZone = v; return this; }
+    }
+
+    public static final class CalendarFeedCreateRequest {
+        @JsonProperty("scope") public String scope;
+        public CalendarFeedCreateRequest scope(String v) { this.scope = v; return this; }
+        /**
+         * Required, non-empty, for scope event_type
+         */
+        @JsonProperty("eventTypeIds") public java.util.List<String> eventTypeIds;
+        public CalendarFeedCreateRequest eventTypeIds(java.util.List<String> v) { this.eventTypeIds = v; return this; }
+        /**
+         * Add the owner's connected calendars' busy blocks, titled Busy
+         */
+        @JsonProperty("includeExternal") public Boolean includeExternal;
+        public CalendarFeedCreateRequest includeExternal(Boolean v) { this.includeExternal = v; return this; }
+        @JsonProperty("pastDays") public Long pastDays;
+        public CalendarFeedCreateRequest pastDays(Long v) { this.pastDays = v; return this; }
+        @JsonProperty("futureDays") public Long futureDays;
+        public CalendarFeedCreateRequest futureDays(Long v) { this.futureDays = v; return this; }
+    }
+
+    public static final class CalendarFeedDto {
+        @JsonProperty("id") public String id;
+        public CalendarFeedDto id(String v) { this.id = v; return this; }
+        @JsonProperty("url") public String url;
+        public CalendarFeedDto url(String v) { this.url = v; return this; }
+        @JsonProperty("scope") public String scope;
+        public CalendarFeedDto scope(String v) { this.scope = v; return this; }
+        @JsonProperty("eventTypeIds") public java.util.List<String> eventTypeIds;
+        public CalendarFeedDto eventTypeIds(java.util.List<String> v) { this.eventTypeIds = v; return this; }
+        @JsonProperty("includeExternal") public Boolean includeExternal;
+        public CalendarFeedDto includeExternal(Boolean v) { this.includeExternal = v; return this; }
+        @JsonProperty("pastDays") public Long pastDays;
+        public CalendarFeedDto pastDays(Long v) { this.pastDays = v; return this; }
+        @JsonProperty("futureDays") public Long futureDays;
+        public CalendarFeedDto futureDays(Long v) { this.futureDays = v; return this; }
+        @JsonProperty("createdAt") public String createdAt;
+        public CalendarFeedDto createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("rotatedAt") public String rotatedAt;
+        public CalendarFeedDto rotatedAt(String v) { this.rotatedAt = v; return this; }
+        @JsonProperty("lastFetchedAt") public String lastFetchedAt;
+        public CalendarFeedDto lastFetchedAt(String v) { this.lastFetchedAt = v; return this; }
+    }
+
+    public static final class CalendarFeedsListResponse {
+        @JsonProperty("data") public java.util.List<Models.CalendarFeedDto> data;
+        public CalendarFeedsListResponse data(java.util.List<Models.CalendarFeedDto> v) { this.data = v; return this; }
+        /**
+         * Pass as `cursor` to get the next page; null on the last page.
+         */
+        @JsonProperty("nextCursor") public String nextCursor;
+        public CalendarFeedsListResponse nextCursor(String v) { this.nextCursor = v; return this; }
     }
 
     public static final class CalsyncAddSmartMeetingRequest {
@@ -4021,6 +4096,11 @@ public final class Models {
         public ChannelsVisitorSignalsDto emailCompany(String v) { this.emailCompany = v; return this; }
     }
 
+    public static final class ClaimParams {
+        @JsonProperty("token") public String token;
+        public ClaimParams token(String v) { this.token = v; return this; }
+    }
+
     public static final class CommerceAddClassSessionsRequest {
         @JsonProperty("startAt") public String startAt;
         public CommerceAddClassSessionsRequest startAt(String v) { this.startAt = v; return this; }
@@ -4106,11 +4186,8 @@ public final class Models {
          */
         @JsonProperty("timeZone") public String timeZone;
         public CommerceClassBookRequest timeZone(String v) { this.timeZone = v; return this; }
-        /**
-         * Who the meeting is booked for.
-         */
-        @JsonProperty("invitee") public Models.CreateBookingRequestInvitee invitee;
-        public CommerceClassBookRequest invitee(Models.CreateBookingRequestInvitee v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public CommerceClassBookRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         /**
          * Answers to the event type's questions, by question id.
          */
@@ -4401,11 +4478,8 @@ public final class Models {
          */
         @JsonProperty("timeZone") public String timeZone;
         public CommerceEventBookRequest timeZone(String v) { this.timeZone = v; return this; }
-        /**
-         * Who the meeting is booked for.
-         */
-        @JsonProperty("invitee") public Models.CreateBookingRequestInvitee invitee;
-        public CommerceEventBookRequest invitee(Models.CreateBookingRequestInvitee v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public CommerceEventBookRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         /**
          * Answers to the event type's questions, by question id.
          */
@@ -4789,8 +4863,8 @@ public final class Models {
         public CommerceMultiBookRequest startAts(java.util.List<String> v) { this.startAts = v; return this; }
         @JsonProperty("timeZone") public String timeZone;
         public CommerceMultiBookRequest timeZone(String v) { this.timeZone = v; return this; }
-        @JsonProperty("invitee") public Models.Ideas2CreateRelayRequestParticipantsItem invitee;
-        public CommerceMultiBookRequest invitee(Models.Ideas2CreateRelayRequestParticipantsItem v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public CommerceMultiBookRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         @JsonProperty("phone") public String phone;
         public CommerceMultiBookRequest phone(String v) { this.phone = v; return this; }
         @JsonProperty("locale") public String locale;
@@ -5176,11 +5250,8 @@ public final class Models {
          */
         @JsonProperty("timeZone") public String timeZone;
         public CommerceServiceBookRequest timeZone(String v) { this.timeZone = v; return this; }
-        /**
-         * Who the meeting is booked for.
-         */
-        @JsonProperty("invitee") public Models.CreateBookingRequestInvitee invitee;
-        public CommerceServiceBookRequest invitee(Models.CreateBookingRequestInvitee v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public CommerceServiceBookRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         /**
          * Answers to the event type's questions, by question id.
          */
@@ -6180,6 +6251,26 @@ public final class Models {
          */
         @JsonProperty("answers") public java.util.Map<String, String> answers;
         public CreateBookingRequest answers(java.util.Map<String, String> v) { this.answers = v; return this; }
+        /**
+         * Your own id for this booking; a repeat on the same event type is a 409.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public CreateBookingRequest externalId(String v) { this.externalId = v; return this; }
+        /**
+         * Your own flat key/value data, echoed in responses and webhooks.
+         */
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public CreateBookingRequest metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
+        /**
+         * `none` sends the invitee and host no email or SMS.
+         */
+        @JsonProperty("notifications") public String notifications;
+        public CreateBookingRequest notifications(String v) { this.notifications = v; return this; }
+        /**
+         * `interested` takes no seat. Default `going`.
+         */
+        @JsonProperty("rsvpStatus") public String rsvpStatus;
+        public CreateBookingRequest rsvpStatus(String v) { this.rsvpStatus = v; return this; }
         @JsonProperty("recurrenceCount") public Long recurrenceCount;
         public CreateBookingRequest recurrenceCount(Long v) { this.recurrenceCount = v; return this; }
         @JsonProperty("durationMinutes") public Long durationMinutes;
@@ -6200,8 +6291,16 @@ public final class Models {
     public static final class CreateBookingRequestInvitee {
         @JsonProperty("name") public String name;
         public CreateBookingRequestInvitee name(String v) { this.name = v; return this; }
+        /**
+         * Optional only when `externalId` is given.
+         */
         @JsonProperty("email") public String email;
         public CreateBookingRequestInvitee email(String v) { this.email = v; return this; }
+        /**
+         * Your own id for the invitee.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public CreateBookingRequestInvitee externalId(String v) { this.externalId = v; return this; }
     }
 
     public static final class CreateBookingRequestLocation {
@@ -6294,6 +6393,13 @@ public final class Models {
         public CreateEventTypeRequest roundRobin(Models.RoundRobinSettingsDto2 v) { this.roundRobin = v; return this; }
         @JsonProperty("settings") public Models.EventTypeSettingsDto2 settings;
         public CreateEventTypeRequest settings(Models.EventTypeSettingsDto2 v) { this.settings = v; return this; }
+        /**
+         * Your own id for this event type, unique per organization.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public CreateEventTypeRequest externalId(String v) { this.externalId = v; return this; }
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public CreateEventTypeRequest metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
     }
 
     public static final class CreateEventTypeRequestLocation {
@@ -6537,11 +6643,8 @@ public final class Models {
          */
         @JsonProperty("timeZone") public String timeZone;
         public CreateTeamPublicBookingRequest timeZone(String v) { this.timeZone = v; return this; }
-        /**
-         * Who the meeting is booked for.
-         */
-        @JsonProperty("invitee") public Models.CreateBookingRequestInvitee invitee;
-        public CreateTeamPublicBookingRequest invitee(Models.CreateBookingRequestInvitee v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public CreateTeamPublicBookingRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         /**
          * Answers to the event type's questions, by question id.
          */
@@ -6607,6 +6710,11 @@ public final class Models {
         @JsonProperty("version") public String version;
         public CreateWebhookRequest version(String v) { this.version = v; return this; }
         /**
+         * Body format: `calendoro`, `calendly_v2` or `calcom_v2`.
+         */
+        @JsonProperty("payloadFormat") public String payloadFormat;
+        public CreateWebhookRequest payloadFormat(String v) { this.payloadFormat = v; return this; }
+        /**
          * Scope to these users; empty with empty teamIds means the whole organization.
          */
         @JsonProperty("userIds") public java.util.List<String> userIds;
@@ -6616,6 +6724,11 @@ public final class Models {
          */
         @JsonProperty("teamIds") public java.util.List<String> teamIds;
         public CreateWebhookRequest teamIds(java.util.List<String> v) { this.teamIds = v; return this; }
+        /**
+         * Up to 5 distinct offsets, 5 to 10080 minutes, for booking.starting_soon.
+         */
+        @JsonProperty("startingSoonOffsetsMinutes") public java.util.List<Long> startingSoonOffsetsMinutes;
+        public CreateWebhookRequest startingSoonOffsetsMinutes(java.util.List<Long> v) { this.startingSoonOffsetsMinutes = v; return this; }
     }
 
     public static final class CrmAttachGreenhouseLinkResponse {
@@ -6841,6 +6954,125 @@ public final class Models {
         public CrmUpdateConnectionRequest syncTeamIds(java.util.List<String> v) { this.syncTeamIds = v; return this; }
     }
 
+    public static final class CrosslyCancelOccurrenceRequest {
+        @JsonProperty("reason") public String reason;
+        public CrosslyCancelOccurrenceRequest reason(String v) { this.reason = v; return this; }
+        /**
+         * False cancels the bookings without emailing invitees and guests.
+         */
+        @JsonProperty("notify") public Boolean notify_;
+        public CrosslyCancelOccurrenceRequest notify_(Boolean v) { this.notify_ = v; return this; }
+    }
+
+    public static final class CrosslyCancelOccurrenceResponse {
+        /**
+         * `occ_&lt;event type id>_&lt;start as epoch milliseconds>`.
+         */
+        @JsonProperty("occurrenceId") public String occurrenceId;
+        public CrosslyCancelOccurrenceResponse occurrenceId(String v) { this.occurrenceId = v; return this; }
+        @JsonProperty("startAt") public String startAt;
+        public CrosslyCancelOccurrenceResponse startAt(String v) { this.startAt = v; return this; }
+        @JsonProperty("endAt") public String endAt;
+        public CrosslyCancelOccurrenceResponse endAt(String v) { this.endAt = v; return this; }
+        /**
+         * Seats still free; an event type without seats counts one.
+         */
+        @JsonProperty("seatsLeft") public Long seatsLeft;
+        public CrosslyCancelOccurrenceResponse seatsLeft(Long v) { this.seatsLeft = v; return this; }
+        @JsonProperty("cancelled") public Boolean cancelled;
+        public CrosslyCancelOccurrenceResponse cancelled(Boolean v) { this.cancelled = v; return this; }
+        @JsonProperty("cancelledBookings") public Long cancelledBookings;
+        public CrosslyCancelOccurrenceResponse cancelledBookings(Long v) { this.cancelledBookings = v; return this; }
+    }
+
+    public static final class CrosslyExternalEventDto {
+        @JsonProperty("externalId") public String externalId;
+        public CrosslyExternalEventDto externalId(String v) { this.externalId = v; return this; }
+        @JsonProperty("title") public String title;
+        public CrosslyExternalEventDto title(String v) { this.title = v; return this; }
+        @JsonProperty("startAt") public String startAt;
+        public CrosslyExternalEventDto startAt(String v) { this.startAt = v; return this; }
+        @JsonProperty("endAt") public String endAt;
+        public CrosslyExternalEventDto endAt(String v) { this.endAt = v; return this; }
+        @JsonProperty("allDay") public Boolean allDay;
+        public CrosslyExternalEventDto allDay(Boolean v) { this.allDay = v; return this; }
+        @JsonProperty("status") public String status;
+        public CrosslyExternalEventDto status(String v) { this.status = v; return this; }
+        @JsonProperty("url") public String url;
+        public CrosslyExternalEventDto url(String v) { this.url = v; return this; }
+        @JsonProperty("kind") public String kind;
+        public CrosslyExternalEventDto kind(String v) { this.kind = v; return this; }
+        @JsonProperty("blocksAvailability") public Boolean blocksAvailability;
+        public CrosslyExternalEventDto blocksAvailability(Boolean v) { this.blocksAvailability = v; return this; }
+    }
+
+    public static final class CrosslyExternalEventRequest {
+        @JsonProperty("title") public String title;
+        public CrosslyExternalEventRequest title(String v) { this.title = v; return this; }
+        @JsonProperty("startAt") public String startAt;
+        public CrosslyExternalEventRequest startAt(String v) { this.startAt = v; return this; }
+        /**
+         * Null for an all-day event without an end (it covers 24 hours) or a point in time.
+         */
+        @JsonProperty("endAt") public String endAt;
+        public CrosslyExternalEventRequest endAt(String v) { this.endAt = v; return this; }
+        @JsonProperty("allDay") public Boolean allDay;
+        public CrosslyExternalEventRequest allDay(Boolean v) { this.allDay = v; return this; }
+        @JsonProperty("status") public String status;
+        public CrosslyExternalEventRequest status(String v) { this.status = v; return this; }
+        @JsonProperty("url") public String url;
+        public CrosslyExternalEventRequest url(String v) { this.url = v; return this; }
+        /**
+         * Your own label, for filtering.
+         */
+        @JsonProperty("kind") public String kind;
+        public CrosslyExternalEventRequest kind(String v) { this.kind = v; return this; }
+        /**
+         * True makes it busy time for every host of the organization.
+         */
+        @JsonProperty("blocksAvailability") public Boolean blocksAvailability;
+        public CrosslyExternalEventRequest blocksAvailability(Boolean v) { this.blocksAvailability = v; return this; }
+    }
+
+    public static final class CrosslyListExternalEventsResponse {
+        @JsonProperty("data") public java.util.List<Models.CrosslyExternalEventDto> data;
+        public CrosslyListExternalEventsResponse data(java.util.List<Models.CrosslyExternalEventDto> v) { this.data = v; return this; }
+        /**
+         * Pass as `cursor` to get the next page; null on the last page.
+         */
+        @JsonProperty("nextCursor") public String nextCursor;
+        public CrosslyListExternalEventsResponse nextCursor(String v) { this.nextCursor = v; return this; }
+    }
+
+    public static final class CrosslyListOccurrencesResponse {
+        @JsonProperty("data") public java.util.List<Models.CrosslyOccurrenceDto> data;
+        public CrosslyListOccurrencesResponse data(java.util.List<Models.CrosslyOccurrenceDto> v) { this.data = v; return this; }
+        /**
+         * Pass as `cursor` to get the next page; null on the last page.
+         */
+        @JsonProperty("nextCursor") public String nextCursor;
+        public CrosslyListOccurrencesResponse nextCursor(String v) { this.nextCursor = v; return this; }
+    }
+
+    public static final class CrosslyOccurrenceDto {
+        /**
+         * `occ_&lt;event type id>_&lt;start as epoch milliseconds>`.
+         */
+        @JsonProperty("occurrenceId") public String occurrenceId;
+        public CrosslyOccurrenceDto occurrenceId(String v) { this.occurrenceId = v; return this; }
+        @JsonProperty("startAt") public String startAt;
+        public CrosslyOccurrenceDto startAt(String v) { this.startAt = v; return this; }
+        @JsonProperty("endAt") public String endAt;
+        public CrosslyOccurrenceDto endAt(String v) { this.endAt = v; return this; }
+        /**
+         * Seats still free; an event type without seats counts one.
+         */
+        @JsonProperty("seatsLeft") public Long seatsLeft;
+        public CrosslyOccurrenceDto seatsLeft(Long v) { this.seatsLeft = v; return this; }
+        @JsonProperty("cancelled") public Boolean cancelled;
+        public CrosslyOccurrenceDto cancelled(Boolean v) { this.cancelled = v; return this; }
+    }
+
     public static final class DeveloperAuthorizedAppDto {
         @JsonProperty("appId") public String appId;
         public DeveloperAuthorizedAppDto appId(String v) { this.appId = v; return this; }
@@ -6913,6 +7145,11 @@ public final class Models {
         public DeveloperCreateOAuthAppRequest redirectUris(java.util.List<String> v) { this.redirectUris = v; return this; }
         @JsonProperty("scopes") public java.util.List<String> scopes;
         public DeveloperCreateOAuthAppRequest scopes(java.util.List<String> v) { this.scopes = v; return this; }
+        /**
+         * Confidential apps with the `platform:tenants` scope only.
+         */
+        @JsonProperty("platformTenants") public Boolean platformTenants;
+        public DeveloperCreateOAuthAppRequest platformTenants(Boolean v) { this.platformTenants = v; return this; }
     }
 
     public static final class DeveloperCreateOAuthAppResponse {
@@ -6985,6 +7222,11 @@ public final class Models {
         public DeveloperOAuthAppDto redirectUris(java.util.List<String> v) { this.redirectUris = v; return this; }
         @JsonProperty("scopes") public java.util.List<String> scopes;
         public DeveloperOAuthAppDto scopes(java.util.List<String> v) { this.scopes = v; return this; }
+        /**
+         * Confidential apps only: may create organizations for its customers (client_credentials, scope `platform:tenants`).
+         */
+        @JsonProperty("platformTenants") public Boolean platformTenants;
+        public DeveloperOAuthAppDto platformTenants(Boolean v) { this.platformTenants = v; return this; }
         @JsonProperty("createdAt") public String createdAt;
         public DeveloperOAuthAppDto createdAt(String v) { this.createdAt = v; return this; }
     }
@@ -7038,6 +7280,11 @@ public final class Models {
         public DeveloperTriggerEventResponse mode(String v) { this.mode = v; return this; }
         @JsonProperty("delivery") public String delivery;
         public DeveloperTriggerEventResponse delivery(String v) { this.delivery = v; return this; }
+    }
+
+    public static final class DeveloperUpdateOAuthAppRequest {
+        @JsonProperty("platformTenants") public Boolean platformTenants;
+        public DeveloperUpdateOAuthAppRequest platformTenants(Boolean v) { this.platformTenants = v; return this; }
     }
 
     public static final class DomainsBrandingDto {
@@ -7637,6 +7884,16 @@ public final class Models {
         public EventTypeDto roundRobin(Models.RoundRobinSettingsDto v) { this.roundRobin = v; return this; }
         @JsonProperty("settings") public Models.EventTypeSettingsDto settings;
         public EventTypeDto settings(Models.EventTypeSettingsDto v) { this.settings = v; return this; }
+        /**
+         * Your own id for this event type, unique per organization.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public EventTypeDto externalId(String v) { this.externalId = v; return this; }
+        /**
+         * Your own flat key/value data (max 50 keys).
+         */
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public EventTypeDto metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
         @JsonProperty("createdAt") public String createdAt;
         public EventTypeDto createdAt(String v) { this.createdAt = v; return this; }
         @JsonProperty("updatedAt") public String updatedAt;
@@ -7776,15 +8033,71 @@ public final class Models {
     public static final class EventTypeRecurrenceDto {
         @JsonProperty("frequency") public String frequency;
         public EventTypeRecurrenceDto frequency(String v) { this.frequency = v; return this; }
+        /**
+         * Most occurrences an invitee can book in one go.
+         */
         @JsonProperty("maxOccurrences") public Long maxOccurrences;
         public EventTypeRecurrenceDto maxOccurrences(Long v) { this.maxOccurrences = v; return this; }
+        /**
+         * Every n weeks (biweekly: n x 2 weeks) or months.
+         */
+        @JsonProperty("interval") public Long interval;
+        public EventTypeRecurrenceDto interval(Long v) { this.interval = v; return this; }
+        /**
+         * No occurrence after this instant.
+         */
+        @JsonProperty("until") public String until;
+        public EventTypeRecurrenceDto until(String v) { this.until = v; return this; }
+        /**
+         * Most occurrences, counted from the first.
+         */
+        @JsonProperty("count") public Long count;
+        public EventTypeRecurrenceDto count(Long v) { this.count = v; return this; }
+        /**
+         * Weekly and biweekly: days of the week, MO to SU.
+         */
+        @JsonProperty("byWeekday") public java.util.List<String> byWeekday;
+        public EventTypeRecurrenceDto byWeekday(java.util.List<String> v) { this.byWeekday = v; return this; }
+        /**
+         * First occurrence; defaults to the event type's earliest booking.
+         */
+        @JsonProperty("startAt") public String startAt;
+        public EventTypeRecurrenceDto startAt(String v) { this.startAt = v; return this; }
     }
 
     public static final class EventTypeRecurrenceDto2 {
         @JsonProperty("frequency") public String frequency;
         public EventTypeRecurrenceDto2 frequency(String v) { this.frequency = v; return this; }
+        /**
+         * Most occurrences an invitee can book in one go.
+         */
         @JsonProperty("maxOccurrences") public Long maxOccurrences;
         public EventTypeRecurrenceDto2 maxOccurrences(Long v) { this.maxOccurrences = v; return this; }
+        /**
+         * Every n weeks (biweekly: n x 2 weeks) or months.
+         */
+        @JsonProperty("interval") public Long interval;
+        public EventTypeRecurrenceDto2 interval(Long v) { this.interval = v; return this; }
+        /**
+         * No occurrence after this instant.
+         */
+        @JsonProperty("until") public String until;
+        public EventTypeRecurrenceDto2 until(String v) { this.until = v; return this; }
+        /**
+         * Most occurrences, counted from the first.
+         */
+        @JsonProperty("count") public Long count;
+        public EventTypeRecurrenceDto2 count(Long v) { this.count = v; return this; }
+        /**
+         * Weekly and biweekly: days of the week, MO to SU.
+         */
+        @JsonProperty("byWeekday") public java.util.List<String> byWeekday;
+        public EventTypeRecurrenceDto2 byWeekday(java.util.List<String> v) { this.byWeekday = v; return this; }
+        /**
+         * First occurrence; defaults to the event type's earliest booking.
+         */
+        @JsonProperty("startAt") public String startAt;
+        public EventTypeRecurrenceDto2 startAt(String v) { this.startAt = v; return this; }
     }
 
     public static final class EventTypeSettingsDto {
@@ -8454,6 +8767,26 @@ public final class Models {
          */
         @JsonProperty("answers") public java.util.Map<String, String> answers;
         public HostopsBookOnBehalfRequest answers(java.util.Map<String, String> v) { this.answers = v; return this; }
+        /**
+         * Your own id for this booking; a repeat on the same event type is a 409.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public HostopsBookOnBehalfRequest externalId(String v) { this.externalId = v; return this; }
+        /**
+         * Your own flat key/value data, echoed in responses and webhooks.
+         */
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public HostopsBookOnBehalfRequest metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
+        /**
+         * `none` sends the invitee and host no email or SMS.
+         */
+        @JsonProperty("notifications") public String notifications;
+        public HostopsBookOnBehalfRequest notifications(String v) { this.notifications = v; return this; }
+        /**
+         * `interested` takes no seat. Default `going`.
+         */
+        @JsonProperty("rsvpStatus") public String rsvpStatus;
+        public HostopsBookOnBehalfRequest rsvpStatus(String v) { this.rsvpStatus = v; return this; }
         @JsonProperty("recurrenceCount") public Long recurrenceCount;
         public HostopsBookOnBehalfRequest recurrenceCount(Long v) { this.recurrenceCount = v; return this; }
         @JsonProperty("durationMinutes") public Long durationMinutes;
@@ -8676,8 +9009,8 @@ public final class Models {
     public static final class Ideas2CreateRelayRequest {
         @JsonProperty("eventTypeId") public String eventTypeId;
         public Ideas2CreateRelayRequest eventTypeId(String v) { this.eventTypeId = v; return this; }
-        @JsonProperty("participants") public java.util.List<Models.Ideas2CreateRelayRequestParticipantsItem> participants;
-        public Ideas2CreateRelayRequest participants(java.util.List<Models.Ideas2CreateRelayRequestParticipantsItem> v) { this.participants = v; return this; }
+        @JsonProperty("participants") public java.util.List<Models.PublicCreateBookingRequestInvitee> participants;
+        public Ideas2CreateRelayRequest participants(java.util.List<Models.PublicCreateBookingRequestInvitee> v) { this.participants = v; return this; }
         @JsonProperty("windowDays") public Long windowDays;
         public Ideas2CreateRelayRequest windowDays(Long v) { this.windowDays = v; return this; }
         @JsonProperty("expiresInDays") public Long expiresInDays;
@@ -8686,13 +9019,6 @@ public final class Models {
         public Ideas2CreateRelayRequest timeZone(String v) { this.timeZone = v; return this; }
         @JsonProperty("locale") public String locale;
         public Ideas2CreateRelayRequest locale(String v) { this.locale = v; return this; }
-    }
-
-    public static final class Ideas2CreateRelayRequestParticipantsItem {
-        @JsonProperty("name") public String name;
-        public Ideas2CreateRelayRequestParticipantsItem name(String v) { this.name = v; return this; }
-        @JsonProperty("email") public String email;
-        public Ideas2CreateRelayRequestParticipantsItem email(String v) { this.email = v; return this; }
     }
 
     public static final class Ideas2FairnessDto {
@@ -9121,11 +9447,6 @@ public final class Models {
         public IdeasNoShowRiskDtoFactorsItem value(String v) { this.value = v; return this; }
     }
 
-    public static final class IdeasPublicReceiptRequest {
-        @JsonProperty("token") public String token;
-        public IdeasPublicReceiptRequest token(String v) { this.token = v; return this; }
-    }
-
     public static final class IdeasReceiptDto {
         @JsonProperty("receipt") public String receipt;
         public IdeasReceiptDto receipt(String v) { this.receipt = v; return this; }
@@ -9269,14 +9590,20 @@ public final class Models {
         public ImportsRunDto status(String v) { this.status = v; return this; }
         @JsonProperty("errorCode") public String errorCode;
         public ImportsRunDto errorCode(String v) { this.errorCode = v; return this; }
+        @JsonProperty("dryRun") public Boolean dryRun;
+        public ImportsRunDto dryRun(Boolean v) { this.dryRun = v; return this; }
         @JsonProperty("counts") public Models.ImportsRunDtoCounts counts;
         public ImportsRunDto counts(Models.ImportsRunDtoCounts v) { this.counts = v; return this; }
         @JsonProperty("notices") public java.util.List<Models.ImportsRunDtoNoticesItem> notices;
         public ImportsRunDto notices(java.util.List<Models.ImportsRunDtoNoticesItem> v) { this.notices = v; return this; }
+        @JsonProperty("mapping") public java.util.List<Models.ImportsRunDtoMappingItem> mapping;
+        public ImportsRunDto mapping(java.util.List<Models.ImportsRunDtoMappingItem> v) { this.mapping = v; return this; }
         @JsonProperty("createdAt") public String createdAt;
         public ImportsRunDto createdAt(String v) { this.createdAt = v; return this; }
         @JsonProperty("finishedAt") public String finishedAt;
         public ImportsRunDto finishedAt(String v) { this.finishedAt = v; return this; }
+        @JsonProperty("rolledBackAt") public String rolledBackAt;
+        public ImportsRunDto rolledBackAt(String v) { this.rolledBackAt = v; return this; }
     }
 
     public static final class ImportsRunDtoCounts {
@@ -9286,15 +9613,42 @@ public final class Models {
         public ImportsRunDtoCounts schedules(Long v) { this.schedules = v; return this; }
         @JsonProperty("bookings") public Long bookings;
         public ImportsRunDtoCounts bookings(Long v) { this.bookings = v; return this; }
+        @JsonProperty("contacts") public Long contacts;
+        public ImportsRunDtoCounts contacts(Long v) { this.contacts = v; return this; }
+        @JsonProperty("routingForms") public Long routingForms;
+        public ImportsRunDtoCounts routingForms(Long v) { this.routingForms = v; return this; }
+        @JsonProperty("webhooks") public Long webhooks;
+        public ImportsRunDtoCounts webhooks(Long v) { this.webhooks = v; return this; }
+        @JsonProperty("linkAliases") public Long linkAliases;
+        public ImportsRunDtoCounts linkAliases(Long v) { this.linkAliases = v; return this; }
         @JsonProperty("duplicates") public Long duplicates;
         public ImportsRunDtoCounts duplicates(Long v) { this.duplicates = v; return this; }
+        @JsonProperty("skipped") public Long skipped;
+        public ImportsRunDtoCounts skipped(Long v) { this.skipped = v; return this; }
         @JsonProperty("failed") public Long failed;
         public ImportsRunDtoCounts failed(Long v) { this.failed = v; return this; }
+    }
+
+    public static final class ImportsRunDtoMappingItem {
+        @JsonProperty("kind") public String kind;
+        public ImportsRunDtoMappingItem kind(String v) { this.kind = v; return this; }
+        @JsonProperty("sourceId") public String sourceId;
+        public ImportsRunDtoMappingItem sourceId(String v) { this.sourceId = v; return this; }
+        @JsonProperty("targetId") public String targetId;
+        public ImportsRunDtoMappingItem targetId(String v) { this.targetId = v; return this; }
+        @JsonProperty("sourceUrl") public String sourceUrl;
+        public ImportsRunDtoMappingItem sourceUrl(String v) { this.sourceUrl = v; return this; }
+        @JsonProperty("aliasPath") public String aliasPath;
+        public ImportsRunDtoMappingItem aliasPath(String v) { this.aliasPath = v; return this; }
     }
 
     public static final class ImportsRunDtoNoticesItem {
         @JsonProperty("row") public Long row;
         public ImportsRunDtoNoticesItem row(Long v) { this.row = v; return this; }
+        @JsonProperty("kind") public String kind;
+        public ImportsRunDtoNoticesItem kind(String v) { this.kind = v; return this; }
+        @JsonProperty("sourceId") public String sourceId;
+        public ImportsRunDtoNoticesItem sourceId(String v) { this.sourceId = v; return this; }
         @JsonProperty("message") public String message;
         public ImportsRunDtoNoticesItem message(String v) { this.message = v; return this; }
     }
@@ -9319,6 +9673,57 @@ public final class Models {
         public ImportsUploadCsvRequest bookings(String v) { this.bookings = v; return this; }
         @JsonProperty("dayFirst") public Boolean dayFirst;
         public ImportsUploadCsvRequest dayFirst(Boolean v) { this.dayFirst = v; return this; }
+    }
+
+    public static final class ImportsV2Request {
+        @JsonProperty("source") public String source;
+        public ImportsV2Request source(String v) { this.source = v; return this; }
+        @JsonProperty("credentials") public Models.ImportsV2RequestCredentials credentials;
+        public ImportsV2Request credentials(Models.ImportsV2RequestCredentials v) { this.credentials = v; return this; }
+        @JsonProperty("include") public java.util.List<String> include;
+        public ImportsV2Request include(java.util.List<String> v) { this.include = v; return this; }
+        @JsonProperty("bookings") public Models.ImportsV2RequestBookings bookings;
+        public ImportsV2Request bookings(Models.ImportsV2RequestBookings v) { this.bookings = v; return this; }
+        @JsonProperty("options") public Models.ImportsV2RequestOptions options;
+        public ImportsV2Request options(Models.ImportsV2RequestOptions v) { this.options = v; return this; }
+    }
+
+    public static final class ImportsV2RequestBookings {
+        @JsonProperty("range") public String range;
+        public ImportsV2RequestBookings range(String v) { this.range = v; return this; }
+        @JsonProperty("from") public String from;
+        public ImportsV2RequestBookings from(String v) { this.from = v; return this; }
+    }
+
+    public static final class ImportsV2RequestCredentials {
+        @JsonProperty("apiKey") public String apiKey;
+        public ImportsV2RequestCredentials apiKey(String v) { this.apiKey = v; return this; }
+        @JsonProperty("userId") public String userId;
+        public ImportsV2RequestCredentials userId(String v) { this.userId = v; return this; }
+        @JsonProperty("accountId") public String accountId;
+        public ImportsV2RequestCredentials accountId(String v) { this.accountId = v; return this; }
+        @JsonProperty("oauthConnectionId") public String oauthConnectionId;
+        public ImportsV2RequestCredentials oauthConnectionId(String v) { this.oauthConnectionId = v; return this; }
+    }
+
+    public static final class ImportsV2RequestOptions {
+        @JsonProperty("dryRun") public Boolean dryRun;
+        public ImportsV2RequestOptions dryRun(Boolean v) { this.dryRun = v; return this; }
+        @JsonProperty("notify") public Boolean notify_;
+        public ImportsV2RequestOptions notify_(Boolean v) { this.notify_ = v; return this; }
+        @JsonProperty("fireWebhooks") public Boolean fireWebhooks;
+        public ImportsV2RequestOptions fireWebhooks(Boolean v) { this.fireWebhooks = v; return this; }
+        @JsonProperty("createLinkAliases") public Boolean createLinkAliases;
+        public ImportsV2RequestOptions createLinkAliases(Boolean v) { this.createLinkAliases = v; return this; }
+    }
+
+    public static final class ImportsV2StartDto {
+        @JsonProperty("id") public String id;
+        public ImportsV2StartDto id(String v) { this.id = v; return this; }
+        @JsonProperty("status") public String status;
+        public ImportsV2StartDto status(String v) { this.status = v; return this; }
+        @JsonProperty("dryRun") public Boolean dryRun;
+        public ImportsV2StartDto dryRun(Boolean v) { this.dryRun = v; return this; }
     }
 
     public static final class InsightsCreateWrongAssignmentRequest {
@@ -9696,6 +10101,63 @@ public final class Models {
         public InsightsWrongAssignmentDto createdAt(String v) { this.createdAt = v; return this; }
     }
 
+    public static final class LinkAliasBulkRequest {
+        @JsonProperty("aliases") public java.util.List<Models.LinkAliasCreate2> aliases;
+        public LinkAliasBulkRequest aliases(java.util.List<Models.LinkAliasCreate2> v) { this.aliases = v; return this; }
+    }
+
+    public static final class LinkAliasCreate2 {
+        @JsonProperty("path") public String path;
+        public LinkAliasCreate2 path(String v) { this.path = v; return this; }
+        @JsonProperty("target") public Models.ParityPatchTestsQuery target;
+        public LinkAliasCreate2 target(Models.ParityPatchTestsQuery v) { this.target = v; return this; }
+        @JsonProperty("source") public String source;
+        public LinkAliasCreate2 source(String v) { this.source = v; return this; }
+        @JsonProperty("preserveQuery") public Boolean preserveQuery;
+        public LinkAliasCreate2 preserveQuery(Boolean v) { this.preserveQuery = v; return this; }
+    }
+
+    public static final class LinkAliasDto {
+        @JsonProperty("id") public String id;
+        public LinkAliasDto id(String v) { this.id = v; return this; }
+        @JsonProperty("url") public String url;
+        public LinkAliasDto url(String v) { this.url = v; return this; }
+        @JsonProperty("path") public String path;
+        public LinkAliasDto path(String v) { this.path = v; return this; }
+        @JsonProperty("target") public Models.LinkAliasDtoTarget target;
+        public LinkAliasDto target(Models.LinkAliasDtoTarget v) { this.target = v; return this; }
+        @JsonProperty("source") public String source;
+        public LinkAliasDto source(String v) { this.source = v; return this; }
+        @JsonProperty("preserveQuery") public Boolean preserveQuery;
+        public LinkAliasDto preserveQuery(Boolean v) { this.preserveQuery = v; return this; }
+    }
+
+    public static final class LinkAliasDtoTarget {
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public LinkAliasDtoTarget eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class LinkAliasResolveDto {
+        @JsonProperty("username") public String username;
+        public LinkAliasResolveDto username(String v) { this.username = v; return this; }
+        @JsonProperty("slug") public String slug;
+        public LinkAliasResolveDto slug(String v) { this.slug = v; return this; }
+        @JsonProperty("location") public String location;
+        public LinkAliasResolveDto location(String v) { this.location = v; return this; }
+        @JsonProperty("params") public java.util.Map<String, String> params;
+        public LinkAliasResolveDto params(java.util.Map<String, String> v) { this.params = v; return this; }
+    }
+
+    public static final class LinkAliasesBulkResponse {
+        @JsonProperty("data") public java.util.List<Models.LinkAliasDto> data;
+        public LinkAliasesBulkResponse data(java.util.List<Models.LinkAliasDto> v) { this.data = v; return this; }
+        /**
+         * Pass as `cursor` to get the next page; null on the last page.
+         */
+        @JsonProperty("nextCursor") public String nextCursor;
+        public LinkAliasesBulkResponse nextCursor(String v) { this.nextCursor = v; return this; }
+    }
+
     public static final class LinksCreateRequest {
         @JsonProperty("eventTypeId") public String eventTypeId;
         public LinksCreateRequest eventTypeId(String v) { this.eventTypeId = v; return this; }
@@ -9880,8 +10342,8 @@ public final class Models {
         public LinksPublicBookingRequest startAt(String v) { this.startAt = v; return this; }
         @JsonProperty("timeZone") public String timeZone;
         public LinksPublicBookingRequest timeZone(String v) { this.timeZone = v; return this; }
-        @JsonProperty("invitee") public Models.Ideas2CreateRelayRequestParticipantsItem invitee;
-        public LinksPublicBookingRequest invitee(Models.Ideas2CreateRelayRequestParticipantsItem v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public LinksPublicBookingRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         @JsonProperty("answers") public java.util.Map<String, String> answers;
         public LinksPublicBookingRequest answers(java.util.Map<String, String> v) { this.answers = v; return this; }
         @JsonProperty("locale") public String locale;
@@ -10401,6 +10863,13 @@ public final class Models {
         public ManagedCreateTemplateRequestEventType recurrence(Models.EventTypeRecurrenceDto2 v) { this.recurrence = v; return this; }
         @JsonProperty("settings") public Models.EventTypeSettingsDto2 settings;
         public ManagedCreateTemplateRequestEventType settings(Models.EventTypeSettingsDto2 v) { this.settings = v; return this; }
+        /**
+         * Your own id for this event type, unique per organization.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public ManagedCreateTemplateRequestEventType externalId(String v) { this.externalId = v; return this; }
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public ManagedCreateTemplateRequestEventType metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
     }
 
     public static final class ManagedEventTypeLocksDto {
@@ -11793,6 +12262,11 @@ public final class Models {
         public ParityPatchTestDto testedAt(String v) { this.testedAt = v; return this; }
     }
 
+    public static final class ParityPatchTestsQuery {
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public ParityPatchTestsQuery eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
     public static final class ParityPickSpotRequest {
         @JsonProperty("token") public String token;
         public ParityPickSpotRequest token(String v) { this.token = v; return this; }
@@ -12116,6 +12590,11 @@ public final class Models {
         public ParityTriggerRunDto assigned(Long v) { this.assigned = v; return this; }
         @JsonProperty("skipped") public Long skipped;
         public ParityTriggerRunDto skipped(Long v) { this.skipped = v; return this; }
+    }
+
+    public static final class ParityUnlockPageRequest {
+        @JsonProperty("password") public String password;
+        public ParityUnlockPageRequest password(String v) { this.password = v; return this; }
     }
 
     public static final class ParityUploadFileRequest {
@@ -12538,6 +13017,69 @@ public final class Models {
         public PaymentsRefundRequest amountMinor(Long v) { this.amountMinor = v; return this; }
     }
 
+    public static final class PlatformCreateTenantRequest {
+        /**
+         * Your id for this customer. Unique per app.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public PlatformCreateTenantRequest externalId(String v) { this.externalId = v; return this; }
+        @JsonProperty("name") public String name;
+        public PlatformCreateTenantRequest name(String v) { this.name = v; return this; }
+        @JsonProperty("timeZone") public String timeZone;
+        public PlatformCreateTenantRequest timeZone(String v) { this.timeZone = v; return this; }
+        @JsonProperty("owner") public Models.CommercePaymentLinkCheckoutRequest owner;
+        public PlatformCreateTenantRequest owner(Models.CommercePaymentLinkCheckoutRequest v) { this.owner = v; return this; }
+    }
+
+    public static final class PlatformCreateTenantResponse {
+        @JsonProperty("accessToken") public String accessToken;
+        public PlatformCreateTenantResponse accessToken(String v) { this.accessToken = v; return this; }
+        @JsonProperty("refreshToken") public String refreshToken;
+        public PlatformCreateTenantResponse refreshToken(String v) { this.refreshToken = v; return this; }
+        @JsonProperty("expiresIn") public Long expiresIn;
+        public PlatformCreateTenantResponse expiresIn(Long v) { this.expiresIn = v; return this; }
+        @JsonProperty("organizationId") public String organizationId;
+        public PlatformCreateTenantResponse organizationId(String v) { this.organizationId = v; return this; }
+        @JsonProperty("userId") public String userId;
+        public PlatformCreateTenantResponse userId(String v) { this.userId = v; return this; }
+        @JsonProperty("claimUrl") public String claimUrl;
+        public PlatformCreateTenantResponse claimUrl(String v) { this.claimUrl = v; return this; }
+    }
+
+    public static final class PlatformListTenantsResponse {
+        @JsonProperty("data") public java.util.List<Models.PlatformTenantDto> data;
+        public PlatformListTenantsResponse data(java.util.List<Models.PlatformTenantDto> v) { this.data = v; return this; }
+        /**
+         * Pass as `cursor` to get the next page; null on the last page.
+         */
+        @JsonProperty("nextCursor") public String nextCursor;
+        public PlatformListTenantsResponse nextCursor(String v) { this.nextCursor = v; return this; }
+    }
+
+    public static final class PlatformTenantDto {
+        @JsonProperty("organizationId") public String organizationId;
+        public PlatformTenantDto organizationId(String v) { this.organizationId = v; return this; }
+        @JsonProperty("externalId") public String externalId;
+        public PlatformTenantDto externalId(String v) { this.externalId = v; return this; }
+        @JsonProperty("name") public String name;
+        public PlatformTenantDto name(String v) { this.name = v; return this; }
+        @JsonProperty("ownerUserId") public String ownerUserId;
+        public PlatformTenantDto ownerUserId(String v) { this.ownerUserId = v; return this; }
+        @JsonProperty("claimed") public Boolean claimed;
+        public PlatformTenantDto claimed(Boolean v) { this.claimed = v; return this; }
+        @JsonProperty("createdAt") public String createdAt;
+        public PlatformTenantDto createdAt(String v) { this.createdAt = v; return this; }
+    }
+
+    public static final class PlatformTokenPair {
+        @JsonProperty("accessToken") public String accessToken;
+        public PlatformTokenPair accessToken(String v) { this.accessToken = v; return this; }
+        @JsonProperty("refreshToken") public String refreshToken;
+        public PlatformTokenPair refreshToken(String v) { this.refreshToken = v; return this; }
+        @JsonProperty("expiresIn") public Long expiresIn;
+        public PlatformTokenPair expiresIn(Long v) { this.expiresIn = v; return this; }
+    }
+
     public static final class PollBestDto {
         @JsonProperty("startAt") public String startAt;
         public PollBestDto startAt(String v) { this.startAt = v; return this; }
@@ -12844,6 +13386,21 @@ public final class Models {
         @JsonProperty("invitee") public Models.BookingDtoInvitee invitee;
         public PublicBookingDto invitee(Models.BookingDtoInvitee v) { this.invitee = v; return this; }
         /**
+         * Your own id for this booking, unique per event type.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public PublicBookingDto externalId(String v) { this.externalId = v; return this; }
+        /**
+         * Your own flat key/value data.
+         */
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public PublicBookingDto metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
+        /**
+         * Only `going` takes a seat.
+         */
+        @JsonProperty("rsvpStatus") public String rsvpStatus;
+        public PublicBookingDto rsvpStatus(String v) { this.rsvpStatus = v; return this; }
+        /**
          * Booking question answers by question id. A file question's answer is its upload id.
          */
         @JsonProperty("answers") public java.util.Map<String, String> answers;
@@ -12959,11 +13516,8 @@ public final class Models {
          */
         @JsonProperty("timeZone") public String timeZone;
         public PublicCreateBookingRequest timeZone(String v) { this.timeZone = v; return this; }
-        /**
-         * Who the meeting is booked for.
-         */
-        @JsonProperty("invitee") public Models.CreateBookingRequestInvitee invitee;
-        public PublicCreateBookingRequest invitee(Models.CreateBookingRequestInvitee v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public PublicCreateBookingRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         /**
          * Answers to the event type's questions, by question id.
          */
@@ -12993,6 +13547,13 @@ public final class Models {
         public PublicCreateBookingRequest reservation(String v) { this.reservation = v; return this; }
         @JsonProperty("dryRun") public Boolean dryRun;
         public PublicCreateBookingRequest dryRun(Boolean v) { this.dryRun = v; return this; }
+    }
+
+    public static final class PublicCreateBookingRequestInvitee {
+        @JsonProperty("name") public String name;
+        public PublicCreateBookingRequestInvitee name(String v) { this.name = v; return this; }
+        @JsonProperty("email") public String email;
+        public PublicCreateBookingRequestInvitee email(String v) { this.email = v; return this; }
     }
 
     public static final class PublicCreateBookingRequestTrust {
@@ -17344,11 +17905,8 @@ public final class Models {
          */
         @JsonProperty("timeZone") public String timeZone;
         public ServicesPublicBookingRequest timeZone(String v) { this.timeZone = v; return this; }
-        /**
-         * Who the meeting is booked for.
-         */
-        @JsonProperty("invitee") public Models.CreateBookingRequestInvitee invitee;
-        public ServicesPublicBookingRequest invitee(Models.CreateBookingRequestInvitee v) { this.invitee = v; return this; }
+        @JsonProperty("invitee") public Models.PublicCreateBookingRequestInvitee invitee;
+        public ServicesPublicBookingRequest invitee(Models.PublicCreateBookingRequestInvitee v) { this.invitee = v; return this; }
         /**
          * Answers to the event type's questions, by question id.
          */
@@ -18191,6 +18749,14 @@ public final class Models {
         public TrustLegalDto privacyUrl(String v) { this.privacyUrl = v; return this; }
         @JsonProperty("privacyText") public String privacyText;
         public TrustLegalDto privacyText(String v) { this.privacyText = v; return this; }
+        @JsonProperty("cmpProvider") public String cmpProvider;
+        public TrustLegalDto cmpProvider(String v) { this.cmpProvider = v; return this; }
+        @JsonProperty("cmpConfig") public java.util.Map<String, String> cmpConfig;
+        public TrustLegalDto cmpConfig(java.util.Map<String, String> v) { this.cmpConfig = v; return this; }
+        @JsonProperty("chatProvider") public String chatProvider;
+        public TrustLegalDto chatProvider(String v) { this.chatProvider = v; return this; }
+        @JsonProperty("chatConfig") public java.util.Map<String, String> chatConfig;
+        public TrustLegalDto chatConfig(java.util.Map<String, String> v) { this.chatConfig = v; return this; }
     }
 
     public static final class TrustLegalDto2 {
@@ -18202,6 +18768,14 @@ public final class Models {
         public TrustLegalDto2 privacyUrl(String v) { this.privacyUrl = v; return this; }
         @JsonProperty("privacyText") public String privacyText;
         public TrustLegalDto2 privacyText(String v) { this.privacyText = v; return this; }
+        @JsonProperty("cmpProvider") public String cmpProvider;
+        public TrustLegalDto2 cmpProvider(String v) { this.cmpProvider = v; return this; }
+        @JsonProperty("cmpConfig") public java.util.Map<String, String> cmpConfig;
+        public TrustLegalDto2 cmpConfig(java.util.Map<String, String> v) { this.cmpConfig = v; return this; }
+        @JsonProperty("chatProvider") public String chatProvider;
+        public TrustLegalDto2 chatProvider(String v) { this.chatProvider = v; return this; }
+        @JsonProperty("chatConfig") public java.util.Map<String, String> chatConfig;
+        public TrustLegalDto2 chatConfig(java.util.Map<String, String> v) { this.chatConfig = v; return this; }
     }
 
     public static final class TrustListBlocklistResponse {
@@ -18264,6 +18838,14 @@ public final class Models {
         public TrustPublicLegalDto privacyUrl(String v) { this.privacyUrl = v; return this; }
         @JsonProperty("privacyText") public String privacyText;
         public TrustPublicLegalDto privacyText(String v) { this.privacyText = v; return this; }
+        @JsonProperty("cmpProvider") public String cmpProvider;
+        public TrustPublicLegalDto cmpProvider(String v) { this.cmpProvider = v; return this; }
+        @JsonProperty("cmpConfig") public java.util.Map<String, String> cmpConfig;
+        public TrustPublicLegalDto cmpConfig(java.util.Map<String, String> v) { this.cmpConfig = v; return this; }
+        @JsonProperty("chatProvider") public String chatProvider;
+        public TrustPublicLegalDto chatProvider(String v) { this.chatProvider = v; return this; }
+        @JsonProperty("chatConfig") public java.util.Map<String, String> chatConfig;
+        public TrustPublicLegalDto chatConfig(java.util.Map<String, String> v) { this.chatConfig = v; return this; }
         @JsonProperty("organization") public String organization;
         public TrustPublicLegalDto organization(String v) { this.organization = v; return this; }
     }
@@ -18481,6 +19063,16 @@ public final class Models {
         public UpdateEventTypeRequest roundRobin(Models.RoundRobinSettingsDto2 v) { this.roundRobin = v; return this; }
         @JsonProperty("settings") public Models.EventTypeSettingsDto2 settings;
         public UpdateEventTypeRequest settings(Models.EventTypeSettingsDto2 v) { this.settings = v; return this; }
+        /**
+         * Your own id for this event type, unique per organization.
+         */
+        @JsonProperty("externalId") public String externalId;
+        public UpdateEventTypeRequest externalId(String v) { this.externalId = v; return this; }
+        /**
+         * Your own flat key/value data (max 50 keys).
+         */
+        @JsonProperty("metadata") public java.util.Map<String, Object> metadata;
+        public UpdateEventTypeRequest metadata(java.util.Map<String, Object> v) { this.metadata = v; return this; }
     }
 
     public static final class UpdatePollRequest {
@@ -18556,10 +19148,14 @@ public final class Models {
         public UpdateWebhookRequest customHeaders(java.util.Map<String, String> v) { this.customHeaders = v; return this; }
         @JsonProperty("version") public String version;
         public UpdateWebhookRequest version(String v) { this.version = v; return this; }
+        @JsonProperty("payloadFormat") public String payloadFormat;
+        public UpdateWebhookRequest payloadFormat(String v) { this.payloadFormat = v; return this; }
         @JsonProperty("userIds") public java.util.List<String> userIds;
         public UpdateWebhookRequest userIds(java.util.List<String> v) { this.userIds = v; return this; }
         @JsonProperty("teamIds") public java.util.List<String> teamIds;
         public UpdateWebhookRequest teamIds(java.util.List<String> v) { this.teamIds = v; return this; }
+        @JsonProperty("startingSoonOffsetsMinutes") public java.util.List<Long> startingSoonOffsetsMinutes;
+        public UpdateWebhookRequest startingSoonOffsetsMinutes(java.util.List<Long> v) { this.startingSoonOffsetsMinutes = v; return this; }
     }
 
     public static final class UserDto {
@@ -19320,6 +19916,45 @@ public final class Models {
         public WebhookBookingRescheduledEventData previousStartAt(String v) { this.previousStartAt = v; return this; }
     }
 
+    public static final class WebhookBookingStartingSoonEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookBookingStartingSoonEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookBookingStartingSoonEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookBookingStartingSoonEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookBookingStartingSoonEventData data;
+        public WebhookBookingStartingSoonEvent data(Models.WebhookBookingStartingSoonEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookBookingStartingSoonEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookBookingStartingSoonEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookBookingStartingSoonEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookBookingStartingSoonEventData {
+        @JsonProperty("booking") public Models.BookingDto booking;
+        public WebhookBookingStartingSoonEventData booking(Models.BookingDto v) { this.booking = v; return this; }
+        @JsonProperty("offsetMinutes") public Long offsetMinutes;
+        public WebhookBookingStartingSoonEventData offsetMinutes(Long v) { this.offsetMinutes = v; return this; }
+    }
+
     public static final class WebhookBookingUpdatedEvent {
         /**
          * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
@@ -19571,6 +20206,11 @@ public final class Models {
         @JsonProperty("version") public String version;
         public WebhookEndpointDto version(String v) { this.version = v; return this; }
         /**
+         * Body format: `calendoro` (default), `calendly_v2` or `calcom_v2`; the latter two only deliver events they have a mapping for and ignore payloadTemplate and version.
+         */
+        @JsonProperty("payloadFormat") public String payloadFormat;
+        public WebhookEndpointDto payloadFormat(String v) { this.payloadFormat = v; return this; }
+        /**
          * Scope: only events about these users (as host or owner). Empty with empty teamIds means the whole organization.
          */
         @JsonProperty("userIds") public java.util.List<String> userIds;
@@ -19580,6 +20220,11 @@ public final class Models {
          */
         @JsonProperty("teamIds") public java.util.List<String> teamIds;
         public WebhookEndpointDto teamIds(java.util.List<String> v) { this.teamIds = v; return this; }
+        /**
+         * Minutes before a booking starts at which booking.starting_soon is sent to this endpoint; empty sends none.
+         */
+        @JsonProperty("startingSoonOffsetsMinutes") public java.util.List<Long> startingSoonOffsetsMinutes;
+        public WebhookEndpointDto startingSoonOffsetsMinutes(java.util.List<Long> v) { this.startingSoonOffsetsMinutes = v; return this; }
     }
 
     public static final class WebhookEventTypeCreatedEvent {
@@ -19676,6 +20321,168 @@ public final class Models {
          */
         @JsonProperty("eventTypeId") public String eventTypeId;
         public WebhookEventTypeUpdatedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookExternalEventDeletedEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookExternalEventDeletedEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookExternalEventDeletedEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookExternalEventDeletedEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookExternalEventUpsertedEventData data;
+        public WebhookExternalEventDeletedEvent data(Models.WebhookExternalEventUpsertedEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookExternalEventDeletedEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookExternalEventDeletedEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookExternalEventDeletedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookExternalEventUpsertedEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookExternalEventUpsertedEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookExternalEventUpsertedEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookExternalEventUpsertedEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookExternalEventUpsertedEventData data;
+        public WebhookExternalEventUpsertedEvent data(Models.WebhookExternalEventUpsertedEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookExternalEventUpsertedEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookExternalEventUpsertedEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookExternalEventUpsertedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookExternalEventUpsertedEventData {
+        @JsonProperty("externalId") public String externalId;
+        public WebhookExternalEventUpsertedEventData externalId(String v) { this.externalId = v; return this; }
+        @JsonProperty("title") public String title;
+        public WebhookExternalEventUpsertedEventData title(String v) { this.title = v; return this; }
+        @JsonProperty("startAt") public String startAt;
+        public WebhookExternalEventUpsertedEventData startAt(String v) { this.startAt = v; return this; }
+        @JsonProperty("endAt") public String endAt;
+        public WebhookExternalEventUpsertedEventData endAt(String v) { this.endAt = v; return this; }
+        @JsonProperty("allDay") public Boolean allDay;
+        public WebhookExternalEventUpsertedEventData allDay(Boolean v) { this.allDay = v; return this; }
+        @JsonProperty("status") public String status;
+        public WebhookExternalEventUpsertedEventData status(String v) { this.status = v; return this; }
+        @JsonProperty("url") public String url;
+        public WebhookExternalEventUpsertedEventData url(String v) { this.url = v; return this; }
+        @JsonProperty("kind") public String kind;
+        public WebhookExternalEventUpsertedEventData kind(String v) { this.kind = v; return this; }
+        @JsonProperty("blocksAvailability") public Boolean blocksAvailability;
+        public WebhookExternalEventUpsertedEventData blocksAvailability(Boolean v) { this.blocksAvailability = v; return this; }
+    }
+
+    public static final class WebhookImportCompletedEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookImportCompletedEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookImportCompletedEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookImportCompletedEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookImportCompletedEventData data;
+        public WebhookImportCompletedEvent data(Models.WebhookImportCompletedEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookImportCompletedEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookImportCompletedEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookImportCompletedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookImportCompletedEventData {
+        @JsonProperty("id") public String id;
+        public WebhookImportCompletedEventData id(String v) { this.id = v; return this; }
+        @JsonProperty("source") public String source;
+        public WebhookImportCompletedEventData source(String v) { this.source = v; return this; }
+        @JsonProperty("dryRun") public Boolean dryRun;
+        public WebhookImportCompletedEventData dryRun(Boolean v) { this.dryRun = v; return this; }
+        @JsonProperty("counts") public java.util.Map<String, Double> counts;
+        public WebhookImportCompletedEventData counts(java.util.Map<String, Double> v) { this.counts = v; return this; }
+        @JsonProperty("errorCode") public String errorCode;
+        public WebhookImportCompletedEventData errorCode(String v) { this.errorCode = v; return this; }
+    }
+
+    public static final class WebhookImportFailedEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookImportFailedEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookImportFailedEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookImportFailedEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookImportCompletedEventData data;
+        public WebhookImportFailedEvent data(Models.WebhookImportCompletedEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookImportFailedEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookImportFailedEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookImportFailedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
     }
 
     public static final class WebhookIntegrationConnectedEvent {
@@ -20162,6 +20969,51 @@ public final class Models {
         public WebhookMeetingStartedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
     }
 
+    public static final class WebhookOccurrenceCancelledEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookOccurrenceCancelledEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookOccurrenceCancelledEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookOccurrenceCancelledEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookOccurrenceCancelledEventData data;
+        public WebhookOccurrenceCancelledEvent data(Models.WebhookOccurrenceCancelledEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookOccurrenceCancelledEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookOccurrenceCancelledEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookOccurrenceCancelledEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookOccurrenceCancelledEventData {
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookOccurrenceCancelledEventData eventTypeId(String v) { this.eventTypeId = v; return this; }
+        @JsonProperty("occurrenceId") public String occurrenceId;
+        public WebhookOccurrenceCancelledEventData occurrenceId(String v) { this.occurrenceId = v; return this; }
+        @JsonProperty("startAt") public String startAt;
+        public WebhookOccurrenceCancelledEventData startAt(String v) { this.startAt = v; return this; }
+        @JsonProperty("reason") public String reason;
+        public WebhookOccurrenceCancelledEventData reason(String v) { this.reason = v; return this; }
+        @JsonProperty("cancelledBookings") public Long cancelledBookings;
+        public WebhookOccurrenceCancelledEventData cancelledBookings(Long v) { this.cancelledBookings = v; return this; }
+    }
+
     public static final class WebhookOutOfOfficeCreatedEvent {
         /**
          * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
@@ -20582,6 +21434,47 @@ public final class Models {
         public WebhookRoutingWrongAssignmentEventData reason(String v) { this.reason = v; return this; }
         @JsonProperty("formId") public String formId;
         public WebhookRoutingWrongAssignmentEventData formId(String v) { this.formId = v; return this; }
+    }
+
+    public static final class WebhookSeatsChangedEvent {
+        /**
+         * Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+         */
+        @JsonProperty("id") public String id;
+        public WebhookSeatsChangedEvent id(String v) { this.id = v; return this; }
+        @JsonProperty("type") public String type;
+        public WebhookSeatsChangedEvent type(String v) { this.type = v; return this; }
+        /**
+         * When it happened, an ISO 8601 instant.
+         */
+        @JsonProperty("createdAt") public String createdAt;
+        public WebhookSeatsChangedEvent createdAt(String v) { this.createdAt = v; return this; }
+        @JsonProperty("data") public Models.WebhookSeatsChangedEventData data;
+        public WebhookSeatsChangedEvent data(Models.WebhookSeatsChangedEventData v) { this.data = v; return this; }
+        /**
+         * Present on version 2 endpoints.
+         */
+        @JsonProperty("version") public String version;
+        public WebhookSeatsChangedEvent version(String v) { this.version = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("bookingId") public String bookingId;
+        public WebhookSeatsChangedEvent bookingId(String v) { this.bookingId = v; return this; }
+        /**
+         * Version 2 endpoints only.
+         */
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookSeatsChangedEvent eventTypeId(String v) { this.eventTypeId = v; return this; }
+    }
+
+    public static final class WebhookSeatsChangedEventData {
+        @JsonProperty("eventTypeId") public String eventTypeId;
+        public WebhookSeatsChangedEventData eventTypeId(String v) { this.eventTypeId = v; return this; }
+        @JsonProperty("occurrenceStartAt") public String occurrenceStartAt;
+        public WebhookSeatsChangedEventData occurrenceStartAt(String v) { this.occurrenceStartAt = v; return this; }
+        @JsonProperty("seatsLeft") public Long seatsLeft;
+        public WebhookSeatsChangedEventData seatsLeft(Long v) { this.seatsLeft = v; return this; }
     }
 
     public static final class WebhookSecretResponse {

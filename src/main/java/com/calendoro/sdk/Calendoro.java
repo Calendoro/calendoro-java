@@ -9,6 +9,7 @@ public final class Calendoro extends Runtime {
     public final AccountingResource accounting;
     public final AnalyticsResource analytics;
     public final AppleMessagesForBusinessResource appleMessagesForBusiness;
+    public final AppsResource apps;
     public final AppsAndIntegrationsResource appsAndIntegrations;
     public final AssistantsResource assistants;
     public final AuthenticationResource authentication;
@@ -17,6 +18,7 @@ public final class Calendoro extends Runtime {
     public final BillingResource billing;
     public final BookingsResource bookings;
     public final CalendarDefenseResource calendarDefense;
+    public final CalendarFeedsResource calendarFeeds;
     public final CalendarsResource calendars;
     public final CampaignsResource campaigns;
     public final ChannelsResource channels;
@@ -28,6 +30,7 @@ public final class Calendoro extends Runtime {
     public final ContactsResource contacts;
     public final DirectoryResource directory;
     public final EventTypesResource eventTypes;
+    public final ExternalEventsResource externalEvents;
     public final FollowUpsResource followUps;
     public final GoogleWorkspaceResource googleWorkspace;
     public final HoldsResource holds;
@@ -54,6 +57,7 @@ public final class Calendoro extends Runtime {
     public final RecruitingResource recruiting;
     public final RoutingResource routing;
     public final SMSResource sms;
+    public final SearchResource search;
     public final SecurityAndComplianceResource securityAndCompliance;
     public final ServiceDetailsResource serviceDetails;
     public final ServicesResource services;
@@ -75,6 +79,7 @@ public final class Calendoro extends Runtime {
         this.accounting = new AccountingResource(this);
         this.analytics = new AnalyticsResource(this);
         this.appleMessagesForBusiness = new AppleMessagesForBusinessResource(this);
+        this.apps = new AppsResource(this);
         this.appsAndIntegrations = new AppsAndIntegrationsResource(this);
         this.assistants = new AssistantsResource(this);
         this.authentication = new AuthenticationResource(this);
@@ -83,6 +88,7 @@ public final class Calendoro extends Runtime {
         this.billing = new BillingResource(this);
         this.bookings = new BookingsResource(this);
         this.calendarDefense = new CalendarDefenseResource(this);
+        this.calendarFeeds = new CalendarFeedsResource(this);
         this.calendars = new CalendarsResource(this);
         this.campaigns = new CampaignsResource(this);
         this.channels = new ChannelsResource(this);
@@ -94,6 +100,7 @@ public final class Calendoro extends Runtime {
         this.contacts = new ContactsResource(this);
         this.directory = new DirectoryResource(this);
         this.eventTypes = new EventTypesResource(this);
+        this.externalEvents = new ExternalEventsResource(this);
         this.followUps = new FollowUpsResource(this);
         this.googleWorkspace = new GoogleWorkspaceResource(this);
         this.holds = new HoldsResource(this);
@@ -120,6 +127,7 @@ public final class Calendoro extends Runtime {
         this.recruiting = new RecruitingResource(this);
         this.routing = new RoutingResource(this);
         this.sms = new SMSResource(this);
+        this.search = new SearchResource(this);
         this.securityAndCompliance = new SecurityAndComplianceResource(this);
         this.serviceDetails = new ServiceDetailsResource(this);
         this.services = new ServicesResource(this);
@@ -173,7 +181,7 @@ public final class Calendoro extends Runtime {
          *
          * Saves a reusable email template. Variables in double braces are filled from the booking.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.AiEmailTemplateDto aiCreateEmailTemplate(Models.AiEmailTemplateRequest body, RequestOptions options) {
             return c.request("POST", "/v1/ai/email-templates", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiEmailTemplateDto>() {});
@@ -197,7 +205,7 @@ public final class Calendoro extends Runtime {
          *
          * Allows the time once (booking it outside normal availability) or declines it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.AiExceptionRequestDto2 aiDecideExceptionRequest(String id, Models.AiDecideExceptionRequest body, RequestOptions options) {
             return c.request("POST", "/v1/ai/exceptions/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiExceptionRequestDto2>() {});
@@ -221,7 +229,7 @@ public final class Calendoro extends Runtime {
          *
          * Deletes one of the caller's email templates.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok aiDeleteEmailTemplate(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/ai/email-templates/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -245,7 +253,7 @@ public final class Calendoro extends Runtime {
          *
          * Drops a follow-up draft without sending it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok aiDiscardFollowupDraft(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/ai/followups/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -257,7 +265,7 @@ public final class Calendoro extends Runtime {
          *
          * Writes a template subject and body from a short description of what the email is for.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `ai:use` scope.
          */
         public Models.AiDraftTemplateResponse aiDraftEmailTemplate(Models.AiDraftTemplateRequest body, RequestOptions options) {
             return c.request("POST", "/v1/ai/email-templates/draft", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiDraftTemplateResponse>() {});
@@ -269,7 +277,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the organization's own email domain for the assistant, if any, and whether its MX record is verified.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.AiAgentDomainDto aiGetAgentDomain(RequestOptions options) {
             return c.request("GET", "/v1/ai/agent-domain", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiAgentDomainDto>() {});
@@ -281,7 +289,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's scheduling assistant name, follow-up nudges, all-party agreement, SMS phone, follow-up drafts and the address people copy in.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.AiAssistSettingsDto aiGetAssistSettings(RequestOptions options) {
             return c.request("GET", "/v1/ai/assist-settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiAssistSettingsDto>() {});
@@ -305,7 +313,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's email agent address and status.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.AiEmailAgentDto aiGetEmailAgent(RequestOptions options) {
             return c.request("GET", "/v1/ai/email-agent", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiEmailAgentDto>() {});
@@ -360,7 +368,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns voice booking settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.AiVoiceSettingsDto aiGetVoiceSettings(RequestOptions options) {
             return c.request("GET", "/v1/ai/voice-settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiVoiceSettingsDto>() {});
@@ -437,7 +445,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists messages the email agent handled.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.AiListEmailMessagesResponse aiListEmailMessages(AiListEmailMessagesParams params, RequestOptions options) {
             return c.request("GET", "/v1/ai/email-agent/messages", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiListEmailMessagesResponse>() {});
@@ -467,7 +475,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's reusable email templates.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.AiListEmailTemplatesResponse aiListEmailTemplates(AiListEmailTemplatesParams params, RequestOptions options) {
             return c.request("GET", "/v1/ai/email-templates", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiListEmailTemplatesResponse>() {});
@@ -497,7 +505,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists times the assistant could not book because they break the caller's availability, waiting for the caller to allow or decline.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.AiListExceptionRequestsResponse aiListExceptionRequests(AiListExceptionRequestsParams params, RequestOptions options) {
             return c.request("GET", "/v1/ai/exceptions", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiListExceptionRequestsResponse>() {});
@@ -527,7 +535,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists AI-written follow-up emails waiting for review after the caller's meetings, with how confident the AI was.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.AiListFollowupDraftsResponse aiListFollowupDrafts(AiListFollowupDraftsParams params, RequestOptions options) {
             return c.request("GET", "/v1/ai/followups", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiListFollowupDraftsResponse>() {});
@@ -628,7 +636,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the organization's own domain for the assistant's address. Needs organization admin rights.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AiAgentDomainDto aiPutAgentDomain(Models.AiPutAgentDomainRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ai/agent-domain", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiAgentDomainDto>() {});
@@ -640,7 +648,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes the caller's assistant settings. The SMS phone must be a number the caller already verified.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AiAssistSettingsDto aiPutAssistSettings(Models.AiPutAssistSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ai/assist-settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiAssistSettingsDto>() {});
@@ -652,7 +660,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes voice booking settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AiVoiceSettingsDto aiPutVoiceSettings(Models.AiPutVoiceSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ai/voice-settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiVoiceSettingsDto>() {});
@@ -676,7 +684,7 @@ public final class Calendoro extends Runtime {
          *
          * Sends a follow-up draft, optionally with an edited subject and body.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.AiFollowupDraftDto aiSendFollowupDraft(String id, Models.AiSendFollowupRequest body, RequestOptions options) {
             return c.request("POST", "/v1/ai/followups/{id}/send", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiFollowupDraftDto>() {});
@@ -700,7 +708,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates published event types from a short description of the caller's work. Without a live AI model, sensible defaults are used.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `ai:use` scope.
          */
         public Models.AiSetupResponse aiSetupGenerate(Models.AiSetupRequest body, RequestOptions options) {
             return c.request("POST", "/v1/ai/setup", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiSetupResponse>() {});
@@ -712,7 +720,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns the email agent on or off.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AiEmailAgentDto aiUpdateEmailAgent(Models.AiUpdateEmailAgentRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ai/email-agent", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiEmailAgentDto>() {});
@@ -724,7 +732,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes one of the caller's email templates.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.AiEmailTemplateDto aiUpdateEmailTemplate(String id, Models.AiEmailTemplateRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ai/email-templates/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiEmailTemplateDto>() {});
@@ -760,7 +768,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks the domain's MX record points at Calendoro's inbound mail servers.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AiAgentDomainDto aiVerifyAgentDomain(RequestOptions options) {
             return c.request("POST", "/v1/ai/agent-domain/verify", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AiAgentDomainDto>() {});
@@ -814,7 +822,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates an OAuth 2.1 client with redirect URIs and allowed scopes. The client secret is returned once.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.DeveloperCreateOAuthAppResponse developerCreateOAuthApp(Models.DeveloperCreateOAuthAppRequest body, RequestOptions options) {
             return c.request("POST", "/v1/developer/oauth-apps", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.DeveloperCreateOAuthAppResponse>() {});
@@ -924,7 +932,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the OAuth apps registered by this organization.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.DeveloperListOAuthAppsResponse developerListOAuthApps(DeveloperListOAuthAppsParams params, RequestOptions options) {
             return c.request("GET", "/v1/developer/oauth-apps", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.DeveloperListOAuthAppsResponse>() {});
@@ -1022,6 +1030,18 @@ public final class Calendoro extends Runtime {
         }
         public Models.DeveloperTriggerEventResponse developerTriggerEvent(Models.DeveloperTriggerEventRequest body) { return developerTriggerEvent(body, null); }
 
+        /**
+         * Update an OAuth app
+         *
+         * Turns platform tenant creation on or off for a confidential app. Needs the `platform:tenants` scope on the app.
+         *
+         * Needs a user session; API keys and OAuth tokens are refused.
+         */
+        public Models.DeveloperOAuthAppDto developerUpdateOAuthApp(String id, Models.DeveloperUpdateOAuthAppRequest body, RequestOptions options) {
+            return c.request("PATCH", "/v1/developer/oauth-apps/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.DeveloperOAuthAppDto>() {});
+        }
+        public Models.DeveloperOAuthAppDto developerUpdateOAuthApp(String id, Models.DeveloperUpdateOAuthAppRequest body) { return developerUpdateOAuthApp(id, body, null); }
+
         public static final class ListApiKeysParams {
             public String cursor;
             public ListApiKeysParams cursor(String v) { this.cursor = v; return this; }
@@ -1050,6 +1070,87 @@ public final class Calendoro extends Runtime {
         /** Iterates every item of {@code listApiKeys}, fetching pages as needed. */
         public Iterable<Models.ApiKeyDto> listApiKeysIter(ListApiKeysParams params, RequestOptions options) {
             return c.paginate("/v1/api-keys", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), options, new com.fasterxml.jackson.core.type.TypeReference<Runtime.Page<Models.ApiKeyDto>>() {});
+        }
+
+        /**
+         * Claim an organization
+         *
+         * Signed in as the owner the app named, spends a claim link so the owner takes over the organization. The email is then marked verified.
+         *
+         * Needs a user session; API keys and OAuth tokens are refused.
+         */
+        public Models.Ok platformClaim(String token, RequestOptions options) {
+            return c.request("POST", "/v1/public/claims/{token}", java.util.Map.of("token", token), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
+        }
+        public Models.Ok platformClaim(String token) { return platformClaim(token, null); }
+
+        /**
+         * Create a customer organization
+         *
+         * For an OAuth app with a client-credentials token: creates an organization and its passwordless owner, grants the app access as that owner and returns the token pair plus a 30-day one-time `claimUrl`. `externalId` is unique per app (409 carries the existing `organizationId`).
+         *
+         * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+         */
+        public Models.PlatformCreateTenantResponse platformCreateTenant(Models.PlatformCreateTenantRequest body, RequestOptions options) {
+            return c.request("POST", "/v1/platform/tenants", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.PlatformCreateTenantResponse>() {});
+        }
+        public Models.PlatformCreateTenantResponse platformCreateTenant(Models.PlatformCreateTenantRequest body) { return platformCreateTenant(body, null); }
+
+        /**
+         * Get an organization this app created
+         *
+         * Returns one organization created by the calling app.
+         *
+         * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+         */
+        public Models.PlatformTenantDto platformGetTenant(String id, RequestOptions options) {
+            return c.request("GET", "/v1/platform/tenants/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.PlatformTenantDto>() {});
+        }
+        public Models.PlatformTenantDto platformGetTenant(String id) { return platformGetTenant(id, null); }
+
+        /**
+         * Re-issue an organization's tokens
+         *
+         * Revokes the app's earlier tokens for the organization's owner and returns a new access and refresh token.
+         *
+         * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+         */
+        public Models.PlatformTokenPair platformIssueTenantTokens(String id, RequestOptions options) {
+            return c.request("POST", "/v1/platform/tenants/{id}/tokens", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.PlatformTokenPair>() {});
+        }
+        public Models.PlatformTokenPair platformIssueTenantTokens(String id) { return platformIssueTenantTokens(id, null); }
+
+        public static final class PlatformListTenantsParams {
+            public String externalId;
+            public PlatformListTenantsParams externalId(String v) { this.externalId = v; return this; }
+            public String cursor;
+            public PlatformListTenantsParams cursor(String v) { this.cursor = v; return this; }
+            public Long limit;
+            public PlatformListTenantsParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("externalId", externalId);
+                q.put("cursor", cursor);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * List the organizations this app created
+         *
+         * Lists only organizations created by the calling app, optionally by `externalId`.
+         *
+         * Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+         */
+        public Models.PlatformListTenantsResponse platformListTenants(PlatformListTenantsParams params, RequestOptions options) {
+            return c.request("GET", "/v1/platform/tenants", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.PlatformListTenantsResponse>() {});
+        }
+        public Models.PlatformListTenantsResponse platformListTenants(PlatformListTenantsParams params) { return platformListTenants(params, null); }
+
+        /** Iterates every item of {@code platformListTenants}, fetching pages as needed. */
+        public Iterable<Models.PlatformTenantDto> platformListTenantsIter(PlatformListTenantsParams params, RequestOptions options) {
+            return c.paginate("/v1/platform/tenants", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), options, new com.fasterxml.jackson.core.type.TypeReference<Runtime.Page<Models.PlatformTenantDto>>() {});
         }
 
         /**
@@ -1093,7 +1194,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the MCP endpoint URL and the tools it offers, with the scope each one needs.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.SurfacesMcpInfoDto surfacesGetMcpInfo(RequestOptions options) {
             return c.request("GET", "/v1/surfaces/mcp", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SurfacesMcpInfoDto>() {});
@@ -1180,7 +1281,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns email verification, two-factor and related security state for the signed-in user, as the account settings page shows them.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.AccountsDto accountsGet(RequestOptions options) {
             return c.request("GET", "/v1/account", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsDto>() {});
@@ -1315,7 +1416,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns operator announcements that should be shown to signed-in users right now.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.AdminActiveAnnouncementsResponse adminActiveAnnouncements(AdminActiveAnnouncementsParams params, RequestOptions options) {
             return c.request("GET", "/v1/announcements", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AdminActiveAnnouncementsResponse>() {});
@@ -1344,7 +1445,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the signed-in user's interface and email language.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.DomainsLocaleDto getDomainsLocale(RequestOptions options) {
             return c.request("GET", "/v1/users/me/locale", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.DomainsLocaleDto>() {});
@@ -1356,7 +1457,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the signed-in user: id, email, name, username and time zone. API keys should use GET /v1/me instead.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.UserDto getMe(RequestOptions options) {
             return c.request("GET", "/v1/users/me", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.UserDto>() {});
@@ -1368,7 +1469,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns which first-run steps the signed-in user has finished.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.MarketingOnboardingDto marketingGetOnboarding(RequestOptions options) {
             return c.request("GET", "/v1/onboarding", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.MarketingOnboardingDto>() {});
@@ -1380,7 +1481,7 @@ public final class Calendoro extends Runtime {
          *
          * Records which first-run steps the signed-in user has finished or dismissed.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.MarketingOnboardingDto marketingPutOnboarding(Models.MarketingPutOnboardingRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/onboarding", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.MarketingOnboardingDto>() {});
@@ -1434,7 +1535,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the signed-in user's interface and email language.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.DomainsLocaleDto updateDomainsLocale(Models.DomainsLocaleDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/users/me/locale", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.DomainsLocaleDto>() {});
@@ -1446,7 +1547,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes the signed-in user's name, username or default time zone. Changing the username changes their booking links.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.UserDto updateMe(Models.UpdateUserRequest body, RequestOptions options) {
             return c.request("PATCH", "/v1/users/me", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.UserDto>() {});
@@ -1679,7 +1780,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a host no-show record.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok insightsClearHostNoShow(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/insights/host-no-shows/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -1691,7 +1792,7 @@ public final class Calendoro extends Runtime {
          *
          * Reports a meeting that went to the wrong person, feeding routing review.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `routing:write` scope.
          */
         public Models.InsightsWrongAssignmentDto insightsCreateWrongAssignment(Models.InsightsCreateWrongAssignmentRequest body, RequestOptions options) {
             return c.request("POST", "/v1/insights/wrong-assignments", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.InsightsWrongAssignmentDto>() {});
@@ -2018,7 +2119,7 @@ public final class Calendoro extends Runtime {
          *
          * Closes a report after review.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `routing:write` scope.
          */
         public Models.InsightsWrongAssignmentDto insightsResolveWrongAssignment(String id, RequestOptions options) {
             return c.request("POST", "/v1/insights/wrong-assignments/{id}/resolve", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.InsightsWrongAssignmentDto>() {});
@@ -2030,7 +2131,7 @@ public final class Calendoro extends Runtime {
          *
          * Records that the host missed a meeting.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok insightsSetHostNoShow(String id, RequestOptions options) {
             return c.request("PUT", "/v1/insights/host-no-shows/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -2054,7 +2155,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns post-meeting feedback emails on or off and sets their wording.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.InsightsSettingsDto insightsUpdateSettings(Models.InsightsUpdateSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/insights/settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.InsightsSettingsDto>() {});
@@ -2072,7 +2173,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops taking conversations for the organization's business id. Past messages stay in the inbox.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok channelsDeleteApple(RequestOptions options) {
             return c.request("DELETE", "/v1/channels/apple", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -2084,7 +2185,7 @@ public final class Calendoro extends Runtime {
          *
          * Whether this server has a messaging service provider for Apple Messages for Business, the organization's business id, auto-reply and the provider webhook URL.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsAppleSettingsDto channelsGetApple(RequestOptions options) {
             return c.request("GET", "/v1/channels/apple", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsAppleSettingsDto>() {});
@@ -2109,7 +2210,7 @@ public final class Calendoro extends Runtime {
          *
          * The messages of one conversation, oldest first. Opening it marks it read.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsGetAppleThreadResponse channelsGetAppleThread(String conversationId, ChannelsGetAppleThreadParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/apple/threads/{conversationId}", java.util.Map.of("conversationId", conversationId), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsGetAppleThreadResponse>() {});
@@ -2139,7 +2240,7 @@ public final class Calendoro extends Runtime {
          *
          * Conversations customers started, newest first, with the last message and unread count.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListAppleThreadsResponse channelsListAppleThreads(ChannelsListAppleThreadsParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/apple/threads", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListAppleThreadsResponse>() {});
@@ -2156,7 +2257,7 @@ public final class Calendoro extends Runtime {
          *
          * Saves the organization's Apple Messages for Business id and the auto-reply sent when a customer starts a conversation (typically a booking link). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsAppleSettingsDto channelsPutApple(Models.ChannelsPutAppleRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/apple", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsAppleSettingsDto>() {});
@@ -2168,12 +2269,40 @@ public final class Calendoro extends Runtime {
          *
          * Sends a reply through the provider into a conversation the customer started; businesses can't write first. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsAppleMessageDto channelsReplyApple(String conversationId, Models.ChannelsAppleReplyRequest body, RequestOptions options) {
             return c.request("POST", "/v1/channels/apple/threads/{conversationId}", java.util.Map.of("conversationId", conversationId), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsAppleMessageDto>() {});
         }
         public Models.ChannelsAppleMessageDto channelsReplyApple(String conversationId, Models.ChannelsAppleReplyRequest body) { return channelsReplyApple(conversationId, body, null); }
+
+    }
+
+    public static final class AppsResource {
+        private final Runtime c;
+        AppsResource(Runtime c) { this.c = c; }
+
+        public static final class AppsHookRecentParams {
+            public Long limit;
+            public AppsHookRecentParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * Recent payloads of an event
+         *
+         * Returns up to `limit` (1 to 25) of the newest real payloads of one event in exactly the REST hook body shape, newest first, or one sample when there are none. Zapier and similar tools use it for sample data and polling.
+         *
+         * Needs a session, or an API key or OAuth token with the `webhooks:read` scope.
+         */
+        public Models.AppsHookSamplesResponse appsHookRecent(String event, AppsHookRecentParams params, RequestOptions options) {
+            return c.request("GET", "/v1/apps/hooks/recent/{event}", java.util.Map.of("event", event), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AppsHookSamplesResponse>() {});
+        }
+        public Models.AppsHookSamplesResponse appsHookRecent(String event, AppsHookRecentParams params) { return appsHookRecent(event, params, null); }
 
     }
 
@@ -2234,7 +2363,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the caller's weather feed; calendars subscribed to it stop getting forecasts.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.Ok appsDeleteWeather(RequestOptions options) {
             return c.request("DELETE", "/v1/apps/weather", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -2288,7 +2417,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's place and the private calendar feed URL with the daily forecast for it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.AppsWeatherDto appsGetWeather(RequestOptions options) {
             return c.request("GET", "/v1/apps/weather", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AppsWeatherDto>() {});
@@ -2316,7 +2445,7 @@ public final class Calendoro extends Runtime {
          *
          * Finds GIFs to show on an event type's booking confirmation. Needs GIPHY_API_KEY on the server.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.AppsGiphySearchResponse appsGiphySearch(AppsGiphySearchParams params, RequestOptions options) {
             return c.request("GET", "/v1/apps/giphy/search", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AppsGiphySearchResponse>() {});
@@ -2520,7 +2649,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the place and units of the caller's weather feed. The feed URL stays the same.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.AppsWeatherDto appsPutWeather(Models.AppsPutWeatherRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/apps/weather", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AppsWeatherDto>() {});
@@ -2626,7 +2755,7 @@ public final class Calendoro extends Runtime {
         /**
          * Subscribe a REST hook
          *
-         * Subscribes a URL to a booking event, for Zapier-style tools.
+         * Subscribes a URL to any webhook catalog event, for Zapier-style tools. A 410 from the URL unsubscribes it.
          *
          * Needs a session, or an API key or OAuth token with the `webhooks:write` scope.
          */
@@ -2704,7 +2833,7 @@ public final class Calendoro extends Runtime {
          *
          * Searches places by name (Open-Meteo geocoding).
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.AppsWeatherPlacesResponse appsWeatherPlaces(AppsWeatherPlacesParams params, RequestOptions options) {
             return c.request("GET", "/v1/apps/weather/places", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AppsWeatherPlacesResponse>() {});
@@ -2721,7 +2850,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks the texted code and saves the number.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.SmsMyPhoneDto confirmSmsPhoneVerification(String id, Models.SmsConfirmVerificationRequest body, RequestOptions options) {
             return c.request("POST", "/v1/sms/phone/verifications/{id}/confirm", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsMyPhoneDto>() {});
@@ -2890,7 +3019,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the signed-in user's verified number.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.SmsMyPhoneDto getSmsMyPhone(RequestOptions options) {
             return c.request("GET", "/v1/sms/phone", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsMyPhoneDto>() {});
@@ -2986,7 +3115,7 @@ public final class Calendoro extends Runtime {
          *
          * Texts a code to prove the signed-in user's number.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.SmsVerificationDto startSmsPhoneVerification(Models.SmsInboxPhoneParams body, RequestOptions options) {
             return c.request("POST", "/v1/sms/phone/verifications", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsVerificationDto>() {});
@@ -3016,7 +3145,7 @@ public final class Calendoro extends Runtime {
          *
          * Saves how an executive likes meetings booked, shown to their assistant when booking on their behalf. Either side of the link can edit it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.HostopsAssistantDto hostopsPutAssistantProfile(String principalId, String assistantId, Models.HostopsPutAssistantProfileRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/assistants/{principalId}/{assistantId}", java.util.Map.of("principalId", principalId, "assistantId", assistantId), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.HostopsAssistantDto>() {});
@@ -3434,7 +3563,7 @@ public final class Calendoro extends Runtime {
          *
          * Lets one person act on another person's calendar, for example to book on their behalf.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.HostopsAssistantDto hostopsAddAssistant(Models.HostopsAddAssistantRequest body, RequestOptions options) {
             return c.request("POST", "/v1/assistants", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.HostopsAssistantDto>() {});
@@ -3446,7 +3575,7 @@ public final class Calendoro extends Runtime {
          *
          * Blocks a period for a host and can forward their bookings to a colleague. Sends the out_of_office.created webhook event.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
          */
         public Models.HostopsOutOfOfficeSavedDto hostopsCreateOutOfOffice(Models.HostopsOutOfOfficeRequest body, RequestOptions options) {
             return c.request("POST", "/v1/out-of-office", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.HostopsOutOfOfficeSavedDto>() {});
@@ -3458,7 +3587,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes an out-of-office period and reopens those times. Sends out_of_office.deleted.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
          */
         public Models.Ok hostopsDeleteOutOfOffice(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/out-of-office/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -3483,7 +3612,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists who may book and manage meetings on behalf of whom.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.HostopsListAssistantsResponse hostopsListAssistants(HostopsListAssistantsParams params, RequestOptions options) {
             return c.request("GET", "/v1/assistants", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.HostopsListAssistantsResponse>() {});
@@ -3533,7 +3662,7 @@ public final class Calendoro extends Runtime {
          *
          * Ends an assistant's right to act for this person.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.Ok hostopsRemoveAssistant(String principalId, String assistantId, RequestOptions options) {
             return c.request("DELETE", "/v1/assistants/{principalId}/{assistantId}", java.util.Map.of("principalId", principalId, "assistantId", assistantId), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -3573,7 +3702,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes the dates or forwarding of an out-of-office period. Sends out_of_office.updated.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
          */
         public Models.HostopsOutOfOfficeSavedDto hostopsUpdateOutOfOffice(String id, Models.HostopsOutOfOfficeRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/out-of-office/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.HostopsOutOfOfficeSavedDto>() {});
@@ -3639,7 +3768,7 @@ public final class Calendoro extends Runtime {
          *
          * From startDate to endDate (inclusive) the caller's weekly hours and date overrides are read in timeZone instead of the schedule's own. Overlapping trips are refused.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.SchedulingTravelDto schedulingCreateTravel(Models.SchedulingTravelRequest body, RequestOptions options) {
             return c.request("POST", "/v1/travel-schedules", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SchedulingTravelDto>() {});
@@ -3651,7 +3780,7 @@ public final class Calendoro extends Runtime {
          *
          * Deletes a trip; those dates follow the schedule's own time zone again.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.Ok schedulingDeleteTravel(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/travel-schedules/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -3676,7 +3805,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's trips: dates when their working hours follow another time zone.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.SchedulingListTravelResponse schedulingListTravel(SchedulingListTravelParams params, RequestOptions options) {
             return c.request("GET", "/v1/travel-schedules", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SchedulingListTravelResponse>() {});
@@ -3711,7 +3840,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's book-over title rules, time-block title, break after meetings, #nosync tag, reminders and colour for created events, offered-time holds and weekly stats setting.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncAvailPrefsDto calsyncGetAvailPrefs(RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/prefs", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncAvailPrefsDto>() {});
@@ -3733,7 +3862,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's bookings, habit and task blocks, focus time and calendar events for one week. Habit and task blocks in the future are movable.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncPlannerDto calsyncGetPlanner(CalsyncGetPlannerParams params, RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/planner", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncPlannerDto>() {});
@@ -3745,7 +3874,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the organization's meeting rules: longest meeting, video link required, earliest and latest times, no weekends.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncQualityRulesDto calsyncGetQualityRules(RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/quality-rules", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncQualityRulesDto>() {});
@@ -3770,7 +3899,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns minutes in bookings, other calendar meetings, focus time and habits for one week; with team=true, every member's totals (needs analytics access).
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncStatsDto calsyncGetStats(CalsyncGetStatsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/stats", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncStatsDto>() {});
@@ -3795,7 +3924,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists problems in the caller's next 7 days of bookings and calendar events: conflicts, missing video links, pending confirmations and broken organization rules.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncListQualityChecksResponse calsyncListQualityChecks(CalsyncListQualityChecksParams params, RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/quality-checks", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncListQualityChecksResponse>() {});
@@ -3812,7 +3941,7 @@ public final class Calendoro extends Runtime {
          *
          * Moves one future habit or task block to a new start, keeping its length, and moves its calendar event with it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok calsyncPlannerMove(Models.CalsyncPlannerMoveRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calendar-ai/planner/move", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -3824,7 +3953,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes any of the caller's availability rules. Title rules and time blocks read event titles from push-synced Google and Microsoft calendars; the rest apply to every calendar.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.CalsyncAvailPrefsDto calsyncPutAvailPrefs(Models.CalsyncPutAvailPrefsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/calendar-ai/prefs", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncAvailPrefsDto>() {});
@@ -3836,7 +3965,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the organization's meeting rules. Needs organization admin rights.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.CalsyncQualityRulesDto calsyncPutQualityRules(Models.CalsyncQualityRulesDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/calendar-ai/quality-rules", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncQualityRulesDto>() {});
@@ -3890,7 +4019,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the organization's plan, seats, usage and renewal date.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.BillingOverviewDto billingGetOverview(RequestOptions options) {
             return c.request("GET", "/v1/billing", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.BillingOverviewDto>() {});
@@ -3915,7 +4044,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists invoices for the organization's own Calendoro subscription.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.BillingListInvoicesResponse billingListInvoices(BillingListInvoicesParams params, RequestOptions options) {
             return c.request("GET", "/v1/billing/invoices", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.BillingListInvoicesResponse>() {});
@@ -4275,6 +4404,10 @@ public final class Calendoro extends Runtime {
             public ListBookingsParams eventTypeId(String v) { this.eventTypeId = v; return this; }
             public String q;
             public ListBookingsParams q(String v) { this.q = v; return this; }
+            public String externalId;
+            public ListBookingsParams externalId(String v) { this.externalId = v; return this; }
+            public java.util.Map<String, String> metadata;
+            public ListBookingsParams metadata(java.util.Map<String, String> v) { this.metadata = v; return this; }
             java.util.Map<String, Object> toQuery() {
                 java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
                 q.put("status", status);
@@ -4285,6 +4418,8 @@ public final class Calendoro extends Runtime {
                 q.put("order", order);
                 q.put("eventTypeId", eventTypeId);
                 q.put("q", q);
+                q.put("externalId", externalId);
+                q.put("metadata", metadata);
                 return q;
             }
         }
@@ -4395,7 +4530,7 @@ public final class Calendoro extends Runtime {
          *
          * Saves the current bookings-list filters under a name, for the caller only.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.SchedulingFilterViewDto schedulingCreateFilterView(Models.SchedulingFilterViewRequest body, RequestOptions options) {
             return c.request("POST", "/v1/booking-views", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SchedulingFilterViewDto>() {});
@@ -4407,7 +4542,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes one of the caller's saved bookings-list views.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok schedulingDeleteFilterView(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/booking-views/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -4483,7 +4618,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's saved bookings-list filters (tab, event type and search text).
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.SchedulingListFilterViewsResponse schedulingListFilterViews(SchedulingListFilterViewsParams params, RequestOptions options) {
             return c.request("GET", "/v1/booking-views", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SchedulingListFilterViewsResponse>() {});
@@ -4563,7 +4698,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's no-meeting days, travel time, Slack status setting and email language.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.ParityDefenseDto parityGetDefense(RequestOptions options) {
             return c.request("GET", "/v1/parity/defense", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityDefenseDto>() {});
@@ -4588,7 +4723,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the invites Calendoro declined for the caller, and why.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.ParityListDeclinedInvitesResponse parityListDeclinedInvites(ParityListDeclinedInvitesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/declined-invites", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListDeclinedInvitesResponse>() {});
@@ -4618,7 +4753,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists meetings in the next week that have no video link yet or still wait for the caller's confirmation.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.ParityListMeetingChecksResponse parityListMeetingChecks(ParityListMeetingChecksParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/meeting-checks", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListMeetingChecksResponse>() {});
@@ -4648,7 +4783,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns meetings the caller organizes that sit on protected time, with a suggested new time inside their working hours. Nothing moves on its own.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.ParityListMovableMeetingsResponse parityListMovableMeetings(ParityListMovableMeetingsParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/movable-meetings", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListMovableMeetingsResponse>() {});
@@ -4665,7 +4800,7 @@ public final class Calendoro extends Runtime {
          *
          * Moves one meeting on the caller's calendar, or with series set its whole recurring series by the same amount on the same day. Works on Google, Microsoft, CalDAV/iCloud (servers with implicit scheduling tell attendees) and Exchange. The calendar provider tells the attendees.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok parityMoveMeeting(Models.ParityMoveMeetingRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/movable-meetings/move", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -4677,12 +4812,84 @@ public final class Calendoro extends Runtime {
          *
          * Sets the caller's no-meeting days and travel time, which limit offered slots at once, plus Slack status and email language.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.ParityDefenseDto parityPutDefense(Models.ParityPutDefenseRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/defense", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityDefenseDto>() {});
         }
         public Models.ParityDefenseDto parityPutDefense(Models.ParityPutDefenseRequest body) { return parityPutDefense(body, null); }
+
+    }
+
+    public static final class CalendarFeedsResource {
+        private final Runtime c;
+        CalendarFeedsResource(Runtime c) { this.c = c; }
+
+        /**
+         * Create a calendar feed
+         *
+         * Creates a secret .ics URL that calendar apps can subscribe to, covering your bookings, the organization's or chosen event types, from pastDays back to futureDays ahead. The URL is returned once.
+         *
+         * Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+         */
+        public Models.CalendarFeedDto calendarFeedsCreate(Models.CalendarFeedCreateRequest body, RequestOptions options) {
+            return c.request("POST", "/v1/calendar-feeds", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarFeedDto>() {});
+        }
+        public Models.CalendarFeedDto calendarFeedsCreate(Models.CalendarFeedCreateRequest body) { return calendarFeedsCreate(body, null); }
+
+        /**
+         * Delete a calendar feed
+         *
+         * Deletes the feed; its URL answers 404 from then on.
+         *
+         * Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+         */
+        public Models.Ok calendarFeedsDelete(String id, RequestOptions options) {
+            return c.request("DELETE", "/v1/calendar-feeds/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
+        }
+        public Models.Ok calendarFeedsDelete(String id) { return calendarFeedsDelete(id, null); }
+
+        public static final class CalendarFeedsListParams {
+            public String cursor;
+            public CalendarFeedsListParams cursor(String v) { this.cursor = v; return this; }
+            public Long limit;
+            public CalendarFeedsListParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("cursor", cursor);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * List calendar feeds
+         *
+         * Lists the organization's subscribe-by-URL calendar feeds with their scope, window and when each was last fetched. The feed URLs themselves are shown only when created or rotated.
+         *
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
+         */
+        public Models.CalendarFeedsListResponse calendarFeedsList(CalendarFeedsListParams params, RequestOptions options) {
+            return c.request("GET", "/v1/calendar-feeds", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarFeedsListResponse>() {});
+        }
+        public Models.CalendarFeedsListResponse calendarFeedsList(CalendarFeedsListParams params) { return calendarFeedsList(params, null); }
+
+        /** Iterates every item of {@code calendarFeedsList}, fetching pages as needed. */
+        public Iterable<Models.CalendarFeedDto> calendarFeedsListIter(CalendarFeedsListParams params, RequestOptions options) {
+            return c.paginate("/v1/calendar-feeds", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), options, new com.fasterxml.jackson.core.type.TypeReference<Runtime.Page<Models.CalendarFeedDto>>() {});
+        }
+
+        /**
+         * Rotate a calendar feed URL
+         *
+         * Issues a new secret URL for the feed. The old URL stops working immediately, so subscribers must re-subscribe.
+         *
+         * Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+         */
+        public Models.CalendarFeedDto calendarFeedsRotate(String id, RequestOptions options) {
+            return c.request("POST", "/v1/calendar-feeds/{id}/rotate", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarFeedDto>() {});
+        }
+        public Models.CalendarFeedDto calendarFeedsRotate(String id) { return calendarFeedsRotate(id, null); }
 
     }
 
@@ -4707,7 +4914,7 @@ public final class Calendoro extends Runtime {
          *
          * Connects a CalDAV server with its URL and credentials. The credential is stored encrypted and never returned.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalendarConnectionDto calconnectConnectCaldav(Models.CalconnectConnectCaldavRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/connections/caldav", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarConnectionDto>() {});
@@ -4719,7 +4926,7 @@ public final class Calendoro extends Runtime {
          *
          * Connects an on-premises Exchange mailbox through Exchange Web Services.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalendarConnectionDto calconnectConnectEws(Models.CalconnectConnectCaldavRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/connections/ews", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarConnectionDto>() {});
@@ -4731,7 +4938,7 @@ public final class Calendoro extends Runtime {
          *
          * Connects iCloud with an Apple ID and an app-specific password, which is never returned.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalendarConnectionDto calconnectConnectIcloud(Models.CalconnectConnectIcloudRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/connections/icloud", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarConnectionDto>() {});
@@ -4743,7 +4950,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds a read-only ICS URL whose events block availability. Bookings cannot be written to it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalendarConnectionDto calconnectConnectIcs(Models.CalconnectConnectIcsRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/connections/ics", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalendarConnectionDto>() {});
@@ -4755,7 +4962,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds a rule that decides whether matching calendar events block availability.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalconnectBlockRuleDto calconnectCreateBlockRule(Models.CalconnectCreateBlockRuleRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/block-rules", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectBlockRuleDto>() {});
@@ -4767,7 +4974,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a block rule; matching events go back to the default busy handling.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok calconnectDeleteBlockRule(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/calconnect/block-rules/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -4779,7 +4986,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a delegation and the access it granted to members' calendars.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok calconnectDeleteDelegation(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/calconnect/delegations/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -4791,7 +4998,7 @@ public final class Calendoro extends Runtime {
          *
          * Reports how recent fetches of an ICS subscription went, to diagnose a feed that stopped blocking times.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectIcsReportDto calconnectIcsReport(String id, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/connections/{id}/ics-report", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectIcsReportDto>() {});
@@ -4816,7 +5023,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists rules that decide which calendar events count as busy.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectListBlockRulesResponse calconnectListBlockRules(CalconnectListBlockRulesParams params, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/block-rules", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectListBlockRulesResponse>() {});
@@ -4846,7 +5053,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists organization-level calendar delegations from Google Workspace or Microsoft 365.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectListDelegationsResponse calconnectListDelegations(CalconnectListDelegationsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/delegations", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectListDelegationsResponse>() {});
@@ -4863,7 +5070,7 @@ public final class Calendoro extends Runtime {
          *
          * Stores delegation credentials so members' calendars connect without each of them approving it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalconnectDelegationDto calconnectSaveDelegation(Object body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/delegations", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectDelegationDto>() {});
@@ -4875,7 +5082,7 @@ public final class Calendoro extends Runtime {
          *
          * Connects calendars for members covered by this delegation now rather than waiting.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok calconnectSyncDelegation(String id, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/delegations/{id}/sync", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -4887,7 +5094,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns how outside calendar changes are applied to bookings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalsyncSettingsDto calsyncGetSettings(RequestOptions options) {
             return c.request("GET", "/v1/calsync/settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncSettingsDto>() {});
@@ -4912,7 +5119,7 @@ public final class Calendoro extends Runtime {
          *
          * Shows the state of two-way sync for each of the caller's calendars, including recent failures.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalsyncStatusResponse calsyncGetStatus(CalsyncGetStatusParams params, RequestOptions options) {
             return c.request("GET", "/v1/calsync/status", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncStatusResponse>() {});
@@ -4924,7 +5131,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes how outside calendar changes are applied to bookings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalsyncSettingsDto calsyncUpdateSettings(Models.CalsyncSettingsDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/calsync/settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncSettingsDto>() {});
@@ -5002,7 +5209,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns GoTo's consent URL. Refused when the server has no GOTO_CLIENT_ID/SECRET.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto videoAuthorizeGoto(RequestOptions options) {
             return c.request("POST", "/v1/video-connections/goto/authorize", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -5014,7 +5221,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns Zoom's consent URL for a person to open in a browser.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto videoAuthorizeZoom(RequestOptions options) {
             return c.request("POST", "/v1/video-connections/zoom/authorize", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -5026,7 +5233,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges GoTo's code and state for the caller's GoTo Webinar connection.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.VideoWebinarConnectionDto videoCompleteGoto(Models.AppsSlackCompleteRequest body, RequestOptions options) {
             return c.request("POST", "/v1/video-connections/goto/complete", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoWebinarConnectionDto>() {});
@@ -5038,7 +5245,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges Zoom's code and state for a connection, so Zoom bookings get meeting links. Sends integration.connected.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.VideoConnectionDto videoCompleteZoomAuthorization(Models.AppsSlackCompleteRequest body, RequestOptions options) {
             return c.request("POST", "/v1/video-connections/zoom/complete", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoConnectionDto>() {});
@@ -5050,7 +5257,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a video connection; new bookings stop receiving links from it. Sends integration.disconnected.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok videoDeleteConnection(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/video-connections/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -5062,7 +5269,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the caller's GoTo Webinar connection. Registrants already added stay registered.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok videoDeleteGoto(RequestOptions options) {
             return c.request("DELETE", "/v1/video-connections/goto", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -5074,7 +5281,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the app and the member connections made from it. Meetings already created stay in Zoom. Needs integrations:manage.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok videoDeleteZoomOrg(RequestOptions options) {
             return c.request("DELETE", "/v1/video/zoom-org", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -5086,7 +5293,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's GoTo Webinar connection, whether GoTo is available on this server, and whether they have a Zoom connection for Zoom webinars.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.VideoWebinarAccountsDto videoGetWebinarAccounts(RequestOptions options) {
             return c.request("GET", "/v1/video-connections/webinars", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoWebinarAccountsDto>() {});
@@ -5098,7 +5305,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the Zoom webinar or GoTo webinar this event type's bookings register their invitee on, if any.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.VideoWebinarSettingsDto videoGetWebinarSettings(String id, RequestOptions options) {
             return c.request("GET", "/v1/event-types/{id}/webinar", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoWebinarSettingsDto>() {});
@@ -5110,7 +5317,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the Zoom Server-to-Server OAuth app the organization manages Zoom with, without its secret, and how many members it covers. Needs integrations:manage.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.VideoZoomOrgDto videoGetZoomOrg(RequestOptions options) {
             return c.request("GET", "/v1/video/zoom-org", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoZoomOrgDto>() {});
@@ -5122,7 +5329,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the waiting room, join-before-host, mute-on-entry and passcode settings used for this event type's Zoom meetings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.VideoZoomSettingsDto videoGetZoomSettings(String id, RequestOptions options) {
             return c.request("GET", "/v1/event-types/{id}/zoom-settings", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoZoomSettingsDto>() {});
@@ -5147,7 +5354,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's connected video accounts, such as Zoom.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.VideoListConnectionsResponse videoListConnections(VideoListConnectionsParams params, RequestOptions options) {
             return c.request("GET", "/v1/video-connections", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoListConnectionsResponse>() {});
@@ -5229,7 +5436,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns everyone who entered the booking's room, in join order, with the name and email each guest gave, when they were let in and when they left. Kept 90 days.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.VideoMeetGuestLogResponse videoMeetGuestLog(String id, VideoMeetGuestLogParams params, RequestOptions options) {
             return c.request("GET", "/v1/video/meet/{id}/guests", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoMeetGuestLogResponse>() {});
@@ -5282,7 +5489,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists guests waiting to be let into your Calendoro Meet rooms right now, longest wait first, and how long admitted guests waited over the last 24 hours. With bookings:manage_all, covers every host.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.VideoMeetQueueDto videoMeetQueue(RequestOptions options) {
             return c.request("GET", "/v1/video/meet/queue", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoMeetQueueDto>() {});
@@ -5294,7 +5501,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a short-lived URL for a Calendoro Meet recording, for someone who can see that booking's recordings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `recordings:read` scope.
          */
         public Models.VideoMeetRecordingMediaResponse videoMeetRecordingMedia(String id, RequestOptions options) {
             return c.request("GET", "/v1/video/recordings/{id}/media", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoMeetRecordingMediaResponse>() {});
@@ -5342,7 +5549,7 @@ public final class Calendoro extends Runtime {
          *
          * Bookings of this event type add the invitee as a registrant of the webinar, and a cancel removes them. Zoom needs the host's Zoom connection; GoTo needs the host's GoTo Webinar connection. Both null turns it off.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.VideoWebinarSettingsDto videoPutWebinarSettings(String id, Models.VideoWebinarSettingsDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/event-types/{id}/webinar", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoWebinarSettingsDto>() {});
@@ -5354,7 +5561,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks and stores a Zoom Server-to-Server OAuth app (account id, client id and secret). Members without their own Zoom then get Zoom meetings created for their email on that account. Needs integrations:manage.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.VideoZoomOrgDto videoPutZoomOrg(Models.VideoPutZoomOrgRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/video/zoom-org", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoZoomOrgDto>() {});
@@ -5366,7 +5573,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the Zoom meeting settings for this event type. They apply to Zoom meetings created or updated from now on; a passcode is only added to new meetings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.VideoZoomSettingsDto videoPutZoomSettings(String id, Models.VideoZoomSettingsDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/event-types/{id}/zoom-settings", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.VideoZoomSettingsDto>() {});
@@ -5492,7 +5699,7 @@ public final class Calendoro extends Runtime {
          *
          * Claims a number in the organization's own Twilio account and points its calls at the agent. Fails if that account doesn't own it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsPhoneNumberDto channelsAddPhoneNumber(Models.ChannelsAddPhoneNumberRequest body, RequestOptions options) {
             return c.request("POST", "/v1/channels/phone-numbers", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsPhoneNumberDto>() {});
@@ -5540,7 +5747,7 @@ public final class Calendoro extends Runtime {
          *
          * Takes a waiting lead and tells them someone is on it. Only one rep can win a claim.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsQueueItemDto channelsClaimHandoff(String id, RequestOptions options) {
             return c.request("POST", "/v1/channels/handoff-queue/{id}/claim", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsQueueItemDto>() {});
@@ -5576,7 +5783,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds a banner, offer or scripted bot shown to visitors matching its audience (page, referrer, campaign, returning). Text may use {utm_campaign}, {utm_source} and {company}.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsExperienceDto channelsCreateExperience(Models.ChannelsCreateExperienceRequest body, RequestOptions options) {
             return c.request("POST", "/v1/channels/experiences", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsExperienceDto>() {});
@@ -5588,7 +5795,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds a source (an FAQ or product page) or a guideline (tone, what not to say). Sources matching a visitor's question and every guideline go into the AI's context.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsKnowledgeDto channelsCreateKnowledge(Models.ChannelsCreateKnowledgeRequest body, RequestOptions options) {
             return c.request("POST", "/v1/channels/knowledge", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsKnowledgeDto>() {});
@@ -5600,7 +5807,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes an experience.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok channelsDeleteExperience(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/channels/experiences/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -5612,7 +5819,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a source or guideline.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok channelsDeleteKnowledge(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/channels/knowledge/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -5624,7 +5831,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the LINE bot and every client's LINE subscription.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLineDto channelsDeleteLine(RequestOptions options) {
             return c.request("DELETE", "/v1/channels/line", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLineDto>() {});
@@ -5636,7 +5843,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops the agent answering a number. The number stays in the Twilio account.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok channelsDeletePhoneNumber(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/channels/phone-numbers/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -5648,7 +5855,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns what enrichment found about a booking's invitee and the first-party visitor signals that came with it, for someone who can manage that booking.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ChannelsBookingContextDto channelsGetBookingContext(String id, RequestOptions options) {
             return c.request("GET", "/v1/channels/bookings/{id}/context", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsBookingContextDto>() {});
@@ -5684,7 +5891,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the live chat and instant phone connect settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsEngagementDto channelsGetEngagement(RequestOptions options) {
             return c.request("GET", "/v1/channels/engagement", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsEngagementDto>() {});
@@ -5741,7 +5948,7 @@ public final class Calendoro extends Runtime {
          *
          * Says whether the organization has a LINE bot, and the webhook URL to set in the LINE Developers console.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsLineDto channelsGetLine(RequestOptions options) {
             return c.request("GET", "/v1/channels/line", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLineDto>() {});
@@ -5778,7 +5985,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the phone, chat, enrichment and notetaker settings. Stored secrets are never returned, only whether one is set.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsSettingsDto channelsGetSettings(RequestOptions options) {
             return c.request("GET", "/v1/channels/settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsSettingsDto>() {});
@@ -5803,7 +6010,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists recent calls with transcripts. Hosts see their own numbers; managers see all. Only the caller's last four digits are kept.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListCallsResponse channelsListCalls(ChannelsListCallsParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/calls", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListCallsResponse>() {});
@@ -5833,7 +6040,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists recent chat widget conversations with transcripts.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListChatSessionsResponse channelsListChatSessions(ChannelsListChatSessionsParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/chat-sessions", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListChatSessionsResponse>() {});
@@ -5863,7 +6070,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the website experiences shown by the embed.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListExperiencesResponse channelsListExperiences(ChannelsListExperiencesParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/experiences", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListExperiencesResponse>() {});
@@ -5893,7 +6100,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists leads waiting for a rep on the caller's teams, plus those the caller claimed. Oldest first.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListHandoffQueueResponse channelsListHandoffQueue(ChannelsListHandoffQueueParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/handoff-queue", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListHandoffQueueResponse>() {});
@@ -5923,7 +6130,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the sources and guidelines the chat AI answers from.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListKnowledgeResponse channelsListKnowledge(ChannelsListKnowledgeParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/knowledge", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListKnowledgeResponse>() {});
@@ -5953,7 +6160,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's event types with their notetaker bot and auto-record settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListNotetakerEventsResponse channelsListNotetakerEvents(ChannelsListNotetakerEventsParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/notetaker/events", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListNotetakerEventsResponse>() {});
@@ -5983,7 +6190,7 @@ public final class Calendoro extends Runtime {
          *
          * Recent instant calls to leads who left a phone number: who was rung and whether they connected. Only the lead's last four digits are shown.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListPhoneConnectsResponse channelsListPhoneConnects(ChannelsListPhoneConnectsParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/phone-connects", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListPhoneConnectsResponse>() {});
@@ -6013,7 +6220,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the numbers answered by the AI booking agent.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsListPhoneNumbersResponse channelsListPhoneNumbers(ChannelsListPhoneNumbersParams params, RequestOptions options) {
             return c.request("GET", "/v1/channels/phone-numbers", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsListPhoneNumbersResponse>() {});
@@ -6030,7 +6237,7 @@ public final class Calendoro extends Runtime {
          *
          * Takes a chat offered to the caller. Too late (it moved to a teammate) is a conflict.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLiveSessionDto channelsLiveAccept(String id, RequestOptions options) {
             return c.request("POST", "/v1/channels/live/sessions/{id}/accept", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLiveSessionDto>() {});
@@ -6042,7 +6249,7 @@ public final class Calendoro extends Runtime {
          *
          * Ends the chat for both sides.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLiveSessionDto channelsLiveClose(String id, RequestOptions options) {
             return c.request("POST", "/v1/channels/live/sessions/{id}/close", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLiveSessionDto>() {});
@@ -6054,7 +6261,7 @@ public final class Calendoro extends Runtime {
          *
          * The caller's live chats, plus every open chat for managers. Polling it keeps the caller online for new chats.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ChannelsLiveInboxDto channelsLiveInbox(RequestOptions options) {
             return c.request("GET", "/v1/channels/live/inbox", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLiveInboxDto>() {});
@@ -6066,7 +6273,7 @@ public final class Calendoro extends Runtime {
          *
          * A manager takes over any open chat: the AI stops and the manager talks to the visitor.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLiveSessionDto channelsLiveJoin(String id, RequestOptions options) {
             return c.request("POST", "/v1/channels/live/sessions/{id}/join", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLiveSessionDto>() {});
@@ -6090,7 +6297,7 @@ public final class Calendoro extends Runtime {
          *
          * Sends the rep's message to the visitor.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLiveSessionDto channelsLiveSend(String id, Models.ChannelsLiveSendRequest3 body, RequestOptions options) {
             return c.request("POST", "/v1/channels/live/sessions/{id}/messages", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLiveSessionDto>() {});
@@ -6102,7 +6309,7 @@ public final class Calendoro extends Runtime {
          *
          * Says whether the caller takes live chats while their inbox is open.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok channelsLiveSetAvailability(Models.ChannelsLiveSetAvailabilityRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/live/availability", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -6114,7 +6321,7 @@ public final class Calendoro extends Runtime {
          *
          * Posts the rep's instant meeting link in the chat.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLiveSessionDto channelsLiveVideo(String id, RequestOptions options) {
             return c.request("POST", "/v1/channels/live/sessions/{id}/video", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLiveSessionDto>() {});
@@ -6150,7 +6357,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns live chat (with the team that takes chats and seconds to accept) and instant phone connect (team, number to call from, routing forms) on or off. Fields left out keep their value.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsEngagementDto channelsPutEngagement(Models.ChannelsPutEngagementRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/engagement", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsEngagementDto>() {});
@@ -6162,7 +6369,7 @@ public final class Calendoro extends Runtime {
          *
          * Saves the LINE channel access token and secret after checking them with LINE. Clients can then get booking notices on LINE.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsLineDto channelsPutLine(Models.ChannelsPutLineRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/line", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsLineDto>() {});
@@ -6174,7 +6381,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns the bot or Zoom auto-record on for an event type. Requires recording consent to be on, or the every-participant rule for groups.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsNotetakerEventDto channelsPutNotetakerEvent(String id, Models.ChannelsPutNotetakerEventRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/notetaker/events/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsNotetakerEventDto>() {});
@@ -6186,7 +6393,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes those settings. A monthly AI turn cap above the plan's maximum is saved as that maximum. Switching on phone, enrichment or the notetaker needs an admin to accept that the legal review is their organization's.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsSettingsDto channelsPutSettings(Models.ChannelsPutSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsSettingsDto>() {});
@@ -6222,7 +6429,7 @@ public final class Calendoro extends Runtime {
          *
          * "agent" answers with the AI; "forward" rings a person and texts a booking link to callers nobody answered.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok channelsSetPhoneNumberMode(String id, Models.ChannelsPhoneNumberModeRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/channels/phone-numbers/{id}/mode", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -6320,7 +6527,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes an experience. A bot's script is checked: every step it goes to must exist, and a routing form end must have each answer's field.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ChannelsExperienceDto channelsUpdateExperience(String id, Models.ChannelsUpdateExperienceRequest body, RequestOptions options) {
             return c.request("PATCH", "/v1/channels/experiences/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ChannelsExperienceDto>() {});
@@ -6338,7 +6545,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the spots people can pick in a class. Empty means pick-a-spot is off.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `services:read` scope.
          */
         public Models.ParityClassLayoutDto parityGetClassLayout(String id, RequestOptions options) {
             return c.request("GET", "/v1/parity/classes/{id}/layout", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityClassLayoutDto>() {});
@@ -6363,7 +6570,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists who is booked on a class session, with check-in and spot, for the front desk.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `services:read` scope.
          */
         public Models.ParityGetRosterResponse parityGetRoster(String id, ParityGetRosterParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/class-sessions/{id}/roster", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityGetRosterResponse>() {});
@@ -6414,7 +6621,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the labelled spots people can pick in a class. An empty list turns pick-a-spot off.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `services:write` scope.
          */
         public Models.ParityClassLayoutDto parityPutClassLayout(String id, Models.ParityPutClassLayoutRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/classes/{id}/layout", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityClassLayoutDto>() {});
@@ -6426,7 +6633,7 @@ public final class Calendoro extends Runtime {
          *
          * Marks a person on a booking as arrived, or takes the mark back.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok paritySetCheckIn(String id, Models.ParityCheckInRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/bookings/{id}/check-in", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -6444,7 +6651,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a client file for good.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok parityDeleteClientFile(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/parity/client-files/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -6456,7 +6663,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a client file's content as base64. The read is written to the audit log. For big files use parityGetClientFileLink.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ParityFileContentDto parityGetClientFile(String id, RequestOptions options) {
             return c.request("GET", "/v1/parity/client-files/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityFileContentDto>() {});
@@ -6468,7 +6675,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a link that downloads the file as an attachment for the next 5 minutes. The read is written to the audit log.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ParityFileLinkDto parityGetClientFileLink(String id, RequestOptions options) {
             return c.request("POST", "/v1/parity/client-files/{id}/link", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityFileLinkDto>() {});
@@ -6496,7 +6703,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists files kept for a client. Hosts see clients they have bookings with; others need bookings:manage_all.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ParityListClientFilesResponse parityListClientFiles(ParityListClientFilesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/client-files", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListClientFilesResponse>() {});
@@ -6529,7 +6736,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists a client's clinical notes, decrypted. The read is written to the audit log.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ParityListSoapNotesResponse parityListSoapNotes(ParityListSoapNotesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/soap-notes", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListSoapNotesResponse>() {});
@@ -6546,7 +6753,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates or changes the clinical note of a booking the caller manages. A signed note can't change.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParitySoapNoteDto paritySaveSoapNote(Models.ParitySaveSoapRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/soap-notes", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParitySoapNoteDto>() {});
@@ -6558,7 +6765,7 @@ public final class Calendoro extends Runtime {
          *
          * Makes a clinical note final.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParitySoapNoteDto paritySignSoapNote(String id, RequestOptions options) {
             return c.request("POST", "/v1/parity/soap-notes/{id}/sign", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParitySoapNoteDto>() {});
@@ -6582,7 +6789,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a URL valid for 15 minutes. PUT the file's bytes there with the given headers; the answer is the stored file. Files are encrypted at rest, up to PARITY_MAX_UPLOAD_BYTES.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParityUploadTicketDto parityStartClientFileUpload(Models.ParityStartClientFileUploadRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/client-files/uploads", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityUploadTicketDto>() {});
@@ -6594,7 +6801,7 @@ public final class Calendoro extends Runtime {
          *
          * Stores a small file for a client from base64, encrypted at rest. The size limit is in PARITY_MAX_FILE_BYTES; bigger files use parityStartClientFileUpload.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParityClientFileDto parityUploadClientFile(Models.ParityUploadFileRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/client-files", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityClientFileDto>() {});
@@ -6636,7 +6843,7 @@ public final class Calendoro extends Runtime {
          *
          * Charges an invoice to the customer's saved card. Moves real money, so API keys cannot call it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `payments:write` scope.
          */
         public Models.CommerceInvoiceDto commerceChargeInvoiceCard(String id, Models.CommerceChargeCardRequest body, RequestOptions options) {
             return c.request("POST", "/v1/commerce/invoices/{id}/charge-card", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CommerceInvoiceDto>() {});
@@ -6648,7 +6855,7 @@ public final class Calendoro extends Runtime {
          *
          * Stores PayPal credentials and the webhook id PayPal shows.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `payments:write` scope.
          */
         public Models.CommercePaypalStatusDto commerceConnectPaypal(Models.CommercePaypalConnectRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/commerce/paypal", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CommercePaypalStatusDto>() {});
@@ -6814,7 +7021,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops taking PayPal payments.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `payments:write` scope.
          */
         public Models.Ok commerceDisconnectPaypal(RequestOptions options) {
             return c.request("DELETE", "/v1/commerce/paypal", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -7876,7 +8083,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a system and its stored credentials.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok parityDeleteConnector(String kind, RequestOptions options) {
             return c.request("DELETE", "/v1/parity/connectors/{kind}", java.util.Map.of("kind", kind), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -7888,7 +8095,7 @@ public final class Calendoro extends Runtime {
          *
          * Says whether USD PayPal checkouts open Venmo.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `payments:read` scope.
          */
         public Models.ParityVenmoDto parityGetVenmo(RequestOptions options) {
             return c.request("GET", "/v1/parity/venmo", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityVenmoDto>() {});
@@ -7900,7 +8107,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the caller's Vital user id and sleep threshold, and where the organization points Vital's webhook.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ParityVitalSettingsDto parityGetVital(RequestOptions options) {
             return c.request("GET", "/v1/parity/vital", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityVitalSettingsDto>() {});
@@ -7925,7 +8132,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists connected marketing, sales, HR and Square accounts with their last sync. Credentials are never returned.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ParityListConnectorsResponse parityListConnectors(ParityListConnectorsParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/connectors", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListConnectorsResponse>() {});
@@ -7942,7 +8149,7 @@ public final class Calendoro extends Runtime {
          *
          * Stores a system's credentials encrypted.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParityConnectorDto parityPutConnector(Models.ParityPutConnectorRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/connectors", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityConnectorDto>() {});
@@ -7954,7 +8161,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns Venmo on or off for USD PayPal checkouts.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `payments:write` scope.
          */
         public Models.ParityVenmoDto parityPutVenmo(Models.ParityVenmoDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/venmo", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityVenmoDto>() {});
@@ -7966,7 +8173,7 @@ public final class Calendoro extends Runtime {
          *
          * Links the caller's Vital user id. A night under the threshold asks that day's invitees to pick a new time, once per day. A null id unlinks.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParityVitalSettingsDto parityPutVital(Models.ParityPutVitalSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/vital", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityVitalSettingsDto>() {});
@@ -7978,7 +8185,7 @@ public final class Calendoro extends Runtime {
          *
          * Reads time off and people from an HR system and returns what it found.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParityConnectorDto paritySyncConnector(String kind, RequestOptions options) {
             return c.request("POST", "/v1/parity/connectors/{kind}/sync", java.util.Map.of("kind", kind), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityConnectorDto>() {});
@@ -7996,7 +8203,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates an empty named contact list.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParityContactListDto parityCreateContactList(Models.ParityCreateContactListRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/contact-lists", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityContactListDto>() {});
@@ -8008,7 +8215,7 @@ public final class Calendoro extends Runtime {
          *
          * Emails the caller at the chosen time to get back to someone.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParityContactReminderDto parityCreateReminder(Models.ParityCreateReminderRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/contact-reminders", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityContactReminderDto>() {});
@@ -8020,7 +8227,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a contact list; the contacts themselves stay.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok parityDeleteContactList(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/parity/contact-lists/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -8032,7 +8239,7 @@ public final class Calendoro extends Runtime {
          *
          * Cancels one of the caller's contact reminders.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok parityDeleteReminder(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/parity/contact-reminders/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -8057,7 +8264,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the organization's named contact lists with their addresses.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ParityListContactListsResponse parityListContactLists(ParityListContactListsParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/contact-lists", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListContactListsResponse>() {});
@@ -8087,7 +8294,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's reminders to get back to someone.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ParityListRemindersResponse parityListReminders(ParityListRemindersParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/contact-reminders", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListRemindersResponse>() {});
@@ -8104,7 +8311,7 @@ public final class Calendoro extends Runtime {
          *
          * Replaces the addresses on a contact list.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParityContactListDto paritySetListMembers(String id, Models.ParitySetListMembersRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/contact-lists/{id}/members", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityContactListDto>() {});
@@ -8186,7 +8393,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds a rule that runs on every new booking, or only on one event type. Needs org:manage.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ContactsAutomationDto contactsCreateAutomation(Models.ContactsAutomationRequest body, RequestOptions options) {
             return c.request("POST", "/v1/contacts/automations", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ContactsAutomationDto>() {});
@@ -8222,7 +8429,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates a contact list whose members are the contacts matching the criteria, recomputed on every read.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ParityContactListDto contactsCreateSmartList(Models.ContactsSmartListRequest body, RequestOptions options) {
             return c.request("POST", "/v1/contacts/smart-lists", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityContactListDto>() {});
@@ -8234,7 +8441,7 @@ public final class Calendoro extends Runtime {
          *
          * Saves the current contact filters and sort under a name, optionally shared.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.ContactsViewDto contactsCreateView(Models.ContactsViewRequest body, RequestOptions options) {
             return c.request("POST", "/v1/contacts/views", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ContactsViewDto>() {});
@@ -8258,7 +8465,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a contact automation.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok contactsDeleteAutomation(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/contacts/automations/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -8294,7 +8501,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes one of the caller's saved views.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok contactsDeleteView(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/contacts/views/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -8371,7 +8578,7 @@ public final class Calendoro extends Runtime {
          *
          * Suggests stage updates, check-ins for idle opportunities and booking links for new leads. Nothing changes until the caller acts.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ContactsFocusResponse contactsFocus(ContactsFocusParams params, RequestOptions options) {
             return c.request("GET", "/v1/contacts/focus", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ContactsFocusResponse>() {});
@@ -8400,7 +8607,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns everything held about one contact, to answer a data access request.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ContactsGdprExportDto contactsGdprExport(String id, RequestOptions options) {
             return c.request("GET", "/v1/contacts/{id}/gdpr-export", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ContactsGdprExportDto>() {});
@@ -8548,7 +8755,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists rules that tag, list, map answers, set status or owner, or open an opportunity when a booking is made.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ContactsListAutomationsResponse contactsListAutomations(ContactsListAutomationsParams params, RequestOptions options) {
             return c.request("GET", "/v1/contacts/automations", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ContactsListAutomationsResponse>() {});
@@ -8707,7 +8914,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the caller's saved contact filters and the ones shared with the organization.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
          */
         public Models.ContactsListViewsResponse contactsListViews(ContactsListViewsParams params, RequestOptions options) {
             return c.request("GET", "/v1/contacts/views", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ContactsListViewsResponse>() {});
@@ -8846,6 +9053,54 @@ public final class Calendoro extends Runtime {
         public Models.EventTypeDto createEventType(Models.CreateEventTypeRequest body) { return createEventType(body, null); }
 
         /**
+         * Cancel one occurrence
+         *
+         * Cancels every live booking at that occurrence and marks it cancelled. Pass notify false to skip the invitee emails. Sends occurrence.cancelled and booking.cancelled for each booking. Cancelling twice is harmless.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+         */
+        public Models.CrosslyCancelOccurrenceResponse crosslyCancelOccurrence(String id, String occurrenceId, Models.CrosslyCancelOccurrenceRequest body, RequestOptions options) {
+            return c.request("POST", "/v1/event-types/{id}/occurrences/{occurrenceId}/cancel", java.util.Map.of("id", id, "occurrenceId", occurrenceId), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrosslyCancelOccurrenceResponse>() {});
+        }
+        public Models.CrosslyCancelOccurrenceResponse crosslyCancelOccurrence(String id, String occurrenceId, Models.CrosslyCancelOccurrenceRequest body) { return crosslyCancelOccurrence(id, occurrenceId, body, null); }
+
+        public static final class CrosslyListOccurrencesParams {
+            public String from;
+            public CrosslyListOccurrencesParams from(String v) { this.from = v; return this; }
+            public String to;
+            public CrosslyListOccurrencesParams to(String v) { this.to = v; return this; }
+            public String cursor;
+            public CrosslyListOccurrencesParams cursor(String v) { this.cursor = v; return this; }
+            public Long limit;
+            public CrosslyListOccurrencesParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("from", from);
+                q.put("to", to);
+                q.put("cursor", cursor);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * List occurrences of an event type
+         *
+         * Returns the occurrences of an event type within a window of at most 366 days: its recurrence rule (interval, until, count, byWeekday) expanded from the first occurrence, plus every start that has bookings. Each has seats left and whether the host cancelled it.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+         */
+        public Models.CrosslyListOccurrencesResponse crosslyListOccurrences(String id, CrosslyListOccurrencesParams params, RequestOptions options) {
+            return c.request("GET", "/v1/event-types/{id}/occurrences", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrosslyListOccurrencesResponse>() {});
+        }
+        public Models.CrosslyListOccurrencesResponse crosslyListOccurrences(String id, CrosslyListOccurrencesParams params) { return crosslyListOccurrences(id, params, null); }
+
+        /** Iterates every item of {@code crosslyListOccurrences}, fetching pages as needed. */
+        public Iterable<Models.CrosslyOccurrenceDto> crosslyListOccurrencesIter(String id, CrosslyListOccurrencesParams params, RequestOptions options) {
+            return c.paginate("/v1/event-types/{id}/occurrences", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), options, new com.fasterxml.jackson.core.type.TypeReference<Runtime.Page<Models.CrosslyOccurrenceDto>>() {});
+        }
+
+        /**
          * Delete an event type
          *
          * Removes an event type so it can no longer be booked. Its public link stops working.
@@ -8944,6 +9199,8 @@ public final class Calendoro extends Runtime {
         public static final class ListEventTypesParams {
             public String includeHidden;
             public ListEventTypesParams includeHidden(String v) { this.includeHidden = v; return this; }
+            public String externalId;
+            public ListEventTypesParams externalId(String v) { this.externalId = v; return this; }
             public String cursor;
             public ListEventTypesParams cursor(String v) { this.cursor = v; return this; }
             public Long limit;
@@ -8951,6 +9208,7 @@ public final class Calendoro extends Runtime {
             java.util.Map<String, Object> toQuery() {
                 java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
                 q.put("includeHidden", includeHidden);
+                q.put("externalId", externalId);
                 q.put("cursor", cursor);
                 q.put("limit", limit);
                 return q;
@@ -9012,6 +9270,75 @@ public final class Calendoro extends Runtime {
 
     }
 
+    public static final class ExternalEventsResource {
+        private final Runtime c;
+        ExternalEventsResource(Runtime c) { this.c = c; }
+
+        /**
+         * Delete an external event
+         *
+         * Removes the event and stops it blocking time. Sends external_event.deleted.
+         *
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
+         */
+        public Models.Ok crosslyDeleteExternalEvent(String externalId, RequestOptions options) {
+            return c.request("DELETE", "/v1/external-events/{externalId}", java.util.Map.of("externalId", externalId), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
+        }
+        public Models.Ok crosslyDeleteExternalEvent(String externalId) { return crosslyDeleteExternalEvent(externalId, null); }
+
+        public static final class CrosslyListExternalEventsParams {
+            public String from;
+            public CrosslyListExternalEventsParams from(String v) { this.from = v; return this; }
+            public String to;
+            public CrosslyListExternalEventsParams to(String v) { this.to = v; return this; }
+            public String kind;
+            public CrosslyListExternalEventsParams kind(String v) { this.kind = v; return this; }
+            public String cursor;
+            public CrosslyListExternalEventsParams cursor(String v) { this.cursor = v; return this; }
+            public Long limit;
+            public CrosslyListExternalEventsParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("from", from);
+                q.put("to", to);
+                q.put("kind", kind);
+                q.put("cursor", cursor);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * List external events
+         *
+         * Returns events pushed from other systems, optionally those overlapping a window and of one kind.
+         *
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
+         */
+        public Models.CrosslyListExternalEventsResponse crosslyListExternalEvents(CrosslyListExternalEventsParams params, RequestOptions options) {
+            return c.request("GET", "/v1/external-events", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrosslyListExternalEventsResponse>() {});
+        }
+        public Models.CrosslyListExternalEventsResponse crosslyListExternalEvents(CrosslyListExternalEventsParams params) { return crosslyListExternalEvents(params, null); }
+
+        /** Iterates every item of {@code crosslyListExternalEvents}, fetching pages as needed. */
+        public Iterable<Models.CrosslyExternalEventDto> crosslyListExternalEventsIter(CrosslyListExternalEventsParams params, RequestOptions options) {
+            return c.paginate("/v1/external-events", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), options, new com.fasterxml.jackson.core.type.TypeReference<Runtime.Page<Models.CrosslyExternalEventDto>>() {});
+        }
+
+        /**
+         * Create or update an external event
+         *
+         * Upserts an event by your own id. With blocksAvailability true it is busy time for every host of the organization. Sends external_event.upserted.
+         *
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
+         */
+        public Models.CrosslyExternalEventDto crosslyPutExternalEvent(String externalId, Models.CrosslyExternalEventRequest body, RequestOptions options) {
+            return c.request("PUT", "/v1/external-events/{externalId}", java.util.Map.of("externalId", externalId), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrosslyExternalEventDto>() {});
+        }
+        public Models.CrosslyExternalEventDto crosslyPutExternalEvent(String externalId, Models.CrosslyExternalEventRequest body) { return crosslyPutExternalEvent(externalId, body, null); }
+
+    }
+
     public static final class FollowUpsResource {
         private final Runtime c;
         FollowUpsResource(Runtime c) { this.c = c; }
@@ -9021,7 +9348,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns which automatic follow-ups the organization has turned on.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.ParityFollowupsDto parityGetFollowups(RequestOptions options) {
             return c.request("GET", "/v1/parity/followups", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityFollowupsDto>() {});
@@ -9033,7 +9360,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns on emails for forms left without a booking, alerts for SLA overruns, and no-show marking from video reports.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.ParityFollowupsDto parityPutFollowups(Models.ParityPutFollowupsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/followups", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityFollowupsDto>() {});
@@ -9051,7 +9378,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates a Google Task on the booking's day for a booking the caller hosts. Running it again returns the same task. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalconnectGoogleTaskDto calconnectBookingTask(Models.CalconnectBookingTaskRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/tasks", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectGoogleTaskDto>() {});
@@ -9063,7 +9390,7 @@ public final class Calendoro extends Runtime {
          *
          * Marks a task completed or open here and in Google Tasks. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalconnectGoogleTaskDto calconnectCompleteTask(String id, Models.CalconnectCompleteTaskRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/tasks/{id}/complete", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectGoogleTaskDto>() {});
@@ -9088,7 +9415,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the latest mail between the caller's Gmail and any address of the contact: subject, a short snippet, direction and time. Only the caller's own mailbox is shown. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectContactEmailsResponse calconnectContactEmails(String id, CalconnectContactEmailsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/google/contacts/{id}/emails", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectContactEmailsResponse>() {});
@@ -9105,7 +9432,7 @@ public final class Calendoro extends Runtime {
          *
          * Hides a recommended follow-up until a newer email with that contact arrives.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok calconnectDismissFollowup(Models.AccountsAddSecondaryEmailRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/followups/dismiss", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -9117,7 +9444,7 @@ public final class Calendoro extends Runtime {
          *
          * Queues a copy of the booking's attached files and its transcript to the caller's Drive folder. Files already copied are skipped. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok calconnectDriveCopyBooking(String id, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/drive/bookings/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -9129,7 +9456,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates a Google Task to follow up with the contact, due today, and dismisses the recommendation. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalconnectGoogleTaskDto calconnectFollowupTask(Models.AccountsAddSecondaryEmailRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/followups/task", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectGoogleTaskDto>() {});
@@ -9141,7 +9468,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns Google's consent URL asking for the extra scopes of the chosen features on top of calendar access. Scopes granted before are kept. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto calconnectGoogleAuthorize(Models.CalconnectGoogleAuthorizeRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/authorize", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -9153,7 +9480,7 @@ public final class Calendoro extends Runtime {
          *
          * Says which of Gmail, Google Tasks and Drive this server offers, which the caller's Google connection has been granted, and the caller's settings for them.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectGoogleStatusDto calconnectGoogleStatus(RequestOptions options) {
             return c.request("GET", "/v1/calconnect/google", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectGoogleStatusDto>() {});
@@ -9165,7 +9492,7 @@ public final class Calendoro extends Runtime {
          *
          * Queues a Gmail read and a Google Tasks completion check for the caller instead of waiting for the next 15-minute run.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok calconnectGoogleSyncNow(RequestOptions options) {
             return c.request("POST", "/v1/calconnect/google/sync", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -9177,7 +9504,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns Gmail sync, tasks from bookings and Drive copies on or off. Turning one on needs its scope on the caller's Google connection (412 missing_scope otherwise). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CalconnectGoogleStatusDto calconnectGoogleUpdateSettings(Models.CalconnectGoogleUpdateSettingsRequest body, RequestOptions options) {
             return c.request("PATCH", "/v1/calconnect/google", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectGoogleStatusDto>() {});
@@ -9202,7 +9529,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists booking files and transcripts copied to the caller's Google Drive, with their links and any failure. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectListDriveUploadsResponse calconnectListDriveUploads(CalconnectListDriveUploadsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/google/drive", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectListDriveUploadsResponse>() {});
@@ -9232,7 +9559,7 @@ public final class Calendoro extends Runtime {
          *
          * Contacts who wrote to the caller last, or whom the caller wrote to without a reply for the set number of days, with no upcoming booking. Built on synced Gmail activity. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectListFollowupsResponse calconnectListFollowups(CalconnectListFollowupsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/google/followups", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectListFollowupsResponse>() {});
@@ -9262,7 +9589,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the tasks Calendoro created for the caller's bookings and follow-ups, with their status. Completing one in Google marks it completed here within 15 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CalconnectListTasksResponse calconnectListTasks(CalconnectListTasksParams params, RequestOptions options) {
             return c.request("GET", "/v1/calconnect/google/tasks", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalconnectListTasksResponse>() {});
@@ -9285,7 +9612,7 @@ public final class Calendoro extends Runtime {
          *
          * Puts a placeholder event on the caller's calendar for each offered time. Booking any of them releases the whole group; unbooked holds go when they expire.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.CalsyncHoldsResponse calsyncCreateHolds(Models.CalsyncCreateHoldsRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calendar-ai/holds", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncHoldsResponse>() {});
@@ -9310,7 +9637,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists placeholder events Calendoro put on the caller's calendar for offered times.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncListHoldsResponse calsyncListHolds(CalsyncListHoldsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/holds", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncListHoldsResponse>() {});
@@ -9327,7 +9654,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes every hold in a group from the caller's calendar.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.Ok calsyncReleaseHolds(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/calendar-ai/holds/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -9345,7 +9672,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates a poll from a Doodle export saved as CSV, with the people and answers in it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `polls:write` scope.
          */
         public Models.ParityImportDoodleDto parityImportDoodle(Models.ParityImportDoodleRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/doodle-import", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityImportDoodleDto>() {});
@@ -9675,7 +10002,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the organization's LinkedIn grant. Contacts already imported stay.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok crmDeleteLinkedin(RequestOptions options) {
             return c.request("DELETE", "/v1/crm/linkedin", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -9687,7 +10014,7 @@ public final class Calendoro extends Runtime {
          *
          * Whether this server offers LinkedIn Lead Gen Forms, whether the organization is connected, the ad account and routing form used, and the last sync.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CrmLinkedinStatusDto crmGetLinkedin(RequestOptions options) {
             return c.request("GET", "/v1/crm/linkedin", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmLinkedinStatusDto>() {});
@@ -9699,7 +10026,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns LinkedIn's consent URL (scopes r_marketing_leadgen_automation and r_ads). The member must have a role on the ad account and its company page. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto crmLinkedinAuthorize(RequestOptions options) {
             return c.request("POST", "/v1/crm/linkedin/authorize", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -9711,7 +10038,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges the code LinkedIn sent back. Only the admin who started can finish, within 10 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CrmLinkedinStatusDto crmLinkedinComplete(Models.AppsSlackCompleteRequest body, RequestOptions options) {
             return c.request("POST", "/v1/crm/linkedin/complete", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmLinkedinStatusDto>() {});
@@ -9723,7 +10050,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the Campaign Manager ad account whose lead forms are read, and optionally a routing form each lead is submitted to (fields matched by type and question name). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CrmLinkedinStatusDto crmPutLinkedin(Models.CrmPutLinkedinRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/crm/linkedin", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmLinkedinStatusDto>() {});
@@ -9735,7 +10062,7 @@ public final class Calendoro extends Runtime {
          *
          * Reads new lead form responses instead of waiting for the next 15-minute run. Each lead with an email becomes a contact, and a routing submission when a form is chosen; a lead is never imported twice. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CrmLinkedinStatusDto crmSyncLinkedin(RequestOptions options) {
             return c.request("POST", "/v1/crm/linkedin/sync", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmLinkedinStatusDto>() {});
@@ -10142,7 +10469,7 @@ public final class Calendoro extends Runtime {
          *
          * Shares this business's totals with the business that made the code.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.ParityBusinessLinkDto parityAcceptBusinessLink(Models.ParityAcceptBusinessLinkRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/business-links/accept", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityBusinessLinkDto>() {});
@@ -10173,7 +10500,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns totals for this business and each linked one: counts and sums only.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.ParityBusinessRollupResponse parityBusinessRollup(ParityBusinessRollupParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/business-rollup", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityBusinessRollupResponse>() {});
@@ -10190,7 +10517,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a one-time code for the other business's owner to accept.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.ParityBusinessLinkCodeDto parityCreateBusinessLink(RequestOptions options) {
             return c.request("POST", "/v1/parity/business-links", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityBusinessLinkCodeDto>() {});
@@ -10202,7 +10529,7 @@ public final class Calendoro extends Runtime {
          *
          * Either owner can end a link at any time.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok parityDeleteBusinessLink(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/parity/business-links/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -10227,7 +10554,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the links this organization's owner made or accepted.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.ParityListBusinessLinksResponse parityListBusinessLinks(ParityListBusinessLinksParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/business-links", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListBusinessLinksResponse>() {});
@@ -10257,7 +10584,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the templates offered over a link, with each one's copy in the linked business and the fields it keeps as its own.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.ParityListTemplateCopiesResponse parityListTemplateCopies(String id, ParityListTemplateCopiesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/business-links/{id}/templates", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListTemplateCopiesResponse>() {});
@@ -10287,7 +10614,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns this business's event types, services and intake forms, marking the ones it offers to linked businesses.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.ParityListTemplatesResponse parityListTemplates(ParityListTemplatesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/business-templates", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListTemplatesResponse>() {});
@@ -10304,7 +10631,7 @@ public final class Calendoro extends Runtime {
          *
          * Copies or updates the offered templates in a linked business that allowed it, skipping locked fields. Bookings and customers are never touched.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.ParityTemplatePushDto parityPushTemplates(String id, RequestOptions options) {
             return c.request("POST", "/v1/parity/business-links/{id}/push", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTemplatePushDto>() {});
@@ -10316,7 +10643,7 @@ public final class Calendoro extends Runtime {
          *
          * The linked business's owner locks fields of one copied template, so later pushes leave them alone.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.ParityTemplateCopyDto parityPutTemplateLocks(String id, Models.ParityTemplateLocksRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/business-links/{id}/templates/locks", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTemplateCopyDto>() {});
@@ -10328,7 +10655,7 @@ public final class Calendoro extends Runtime {
          *
          * The linked business's owner allows or stops pushes of the other business's templates into theirs. Copies already made stay.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.ParityBusinessLinkDto parityPutTemplateSync(String id, Models.AdminSetFlagRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/business-links/{id}/template-sync", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityBusinessLinkDto>() {});
@@ -10340,7 +10667,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets which event types, services and intake forms this business offers to the businesses linked to it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.ParityListTemplatesResponse parityPutTemplates(Models.ParityPutTemplatesRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/business-templates", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListTemplatesResponse>() {});
@@ -10358,7 +10685,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns which channels each kind of notification uses, and whether push (`pushAvailable`) and app push (`nativePushAvailable`, APNs or FCM keys set) can be turned on.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.NotifyPreferencesDto getNotifyPreferences(RequestOptions options) {
             return c.request("GET", "/v1/notify/preferences", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyPreferencesDto>() {});
@@ -10370,7 +10697,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the public key a browser needs to subscribe to push notifications.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.NotifyPushConfigDto getNotifyPushConfig(RequestOptions options) {
             return c.request("GET", "/v1/notify/push", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyPushConfigDto>() {});
@@ -10382,7 +10709,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns how many of the signed-in user's notifications are unread.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.NotifyUnreadCountDto getNotifyUnreadCount(RequestOptions options) {
             return c.request("GET", "/v1/notify/notifications/unread-count", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyUnreadCountDto>() {});
@@ -10410,7 +10737,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the signed-in user's in-app notifications, newest first. Cursor paginated.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:read` scope.
          */
         public Models.NotifyListResponse listNotifyNotifications(ListNotifyNotificationsParams params, RequestOptions options) {
             return c.request("GET", "/v1/notify/notifications", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyListResponse>() {});
@@ -10422,7 +10749,7 @@ public final class Calendoro extends Runtime {
          *
          * Marks all of the signed-in user's notifications read.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.NotifyMarkAllReadResponse markNotifyAllRead(RequestOptions options) {
             return c.request("POST", "/v1/notify/notifications/read-all", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyMarkAllReadResponse>() {});
@@ -10434,7 +10761,7 @@ public final class Calendoro extends Runtime {
          *
          * Marks one notification read.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.Ok markNotifyRead(String id, RequestOptions options) {
             return c.request("POST", "/v1/notify/notifications/{id}/read", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -10446,7 +10773,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets which channels each kind of notification uses.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.NotifyPreferencesDto putNotifyPreferences(Models.NotifyPutPreferencesRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/notify/preferences", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyPreferencesDto>() {});
@@ -10458,7 +10785,7 @@ public final class Calendoro extends Runtime {
          *
          * Registers an iOS or Android app device token for the signed-in user. Remove it with the unsubscribe route, using `apns:&lt;token>` or `fcm:&lt;token>` as the endpoint.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.NotifyPushSubscriptionDto subscribeNotifyNativePush(Object body, RequestOptions options) {
             return c.request("POST", "/v1/notify/push/native", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyPushSubscriptionDto>() {});
@@ -10470,7 +10797,7 @@ public final class Calendoro extends Runtime {
          *
          * Registers a browser's push subscription for the signed-in user.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.NotifyPushSubscriptionDto subscribeNotifyPush(Models.NotifyPushSubscribeRequest body, RequestOptions options) {
             return c.request("POST", "/v1/notify/push/subscriptions", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyPushSubscriptionDto>() {});
@@ -10482,7 +10809,7 @@ public final class Calendoro extends Runtime {
          *
          * Sends a test notification to the signed-in user's browsers.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.NotifyPushTestResponse testNotifyPush(RequestOptions options) {
             return c.request("POST", "/v1/notify/push/test", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.NotifyPushTestResponse>() {});
@@ -10494,7 +10821,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a browser's push subscription.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `users:write` scope.
          */
         public Models.Ok unsubscribeNotifyPush(Models.NotifyPushUnsubscribeRequest body, RequestOptions options) {
             return c.request("POST", "/v1/notify/push/unsubscribe", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -10785,7 +11112,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets organization-wide security requirements, such as requiring two-factor authentication for all members.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.AccountsOrgSecurity accountsSetOrganizationSecurity(Models.AccountsOrgSecurity2 body, RequestOptions options) {
             return c.request("PUT", "/v1/organization/security", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsOrgSecurity>() {});
@@ -10877,11 +11204,35 @@ public final class Calendoro extends Runtime {
         public Models.DomainsInstagramDto getDomainsInstagram() { return getDomainsInstagram(null); }
 
         /**
+         * Commit a dry run
+         *
+         * Runs a finished dry run again as a real import, with the credentials it was given (kept 24 hours).
+         *
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
+         */
+        public Models.ImportsV2StartDto importsCommit(String id, RequestOptions options) {
+            return c.request("POST", "/v1/imports/{id}/commit", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsV2StartDto>() {});
+        }
+        public Models.ImportsV2StartDto importsCommit(String id) { return importsCommit(id, null); }
+
+        /**
+         * Start an import
+         *
+         * Queues an import from Calendly, Cal.com, SavvyCal or Acuity with the other tool's API key. Dry run by default: nothing is written and nobody is notified. Imported meetings never email, text or fire webhooks.
+         *
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
+         */
+        public Models.ImportsV2StartDto importsCreate(Models.ImportsV2Request body, RequestOptions options) {
+            return c.request("POST", "/v1/imports", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsV2StartDto>() {});
+        }
+        public Models.ImportsV2StartDto importsCreate(Models.ImportsV2Request body) { return importsCreate(body, null); }
+
+        /**
          * Get an import
          *
-         * Returns one import's progress and any rows it could not bring across.
+         * Returns one import's progress, what it created or would create (mapping) and any rows it could not bring across.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
          */
         public Models.ImportsRunDto importsGet(String id, RequestOptions options) {
             return c.request("GET", "/v1/imports/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsRunDto>() {});
@@ -10906,7 +11257,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists data imports from other scheduling tools and their progress.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
          */
         public Models.ImportsListResponse importsList(ImportsListParams params, RequestOptions options) {
             return c.request("GET", "/v1/imports", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsListResponse>() {});
@@ -10919,11 +11270,23 @@ public final class Calendoro extends Runtime {
         }
 
         /**
+         * Roll back an import
+         *
+         * Deletes everything the import created. Refused 30 days after the import finished.
+         *
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
+         */
+        public Models.ImportsRunDto importsRollback(String id, RequestOptions options) {
+            return c.request("POST", "/v1/imports/{id}/rollback", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsRunDto>() {});
+        }
+        public Models.ImportsRunDto importsRollback(String id) { return importsRollback(id, null); }
+
+        /**
          * Import from another tool's API
          *
          * Starts a background import using the other tool's API credentials.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
          */
         public Models.ImportsRunDto importsStartApi(Models.ImportsStartApiRequest body, RequestOptions options) {
             return c.request("POST", "/v1/imports/api", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsRunDto>() {});
@@ -10935,12 +11298,109 @@ public final class Calendoro extends Runtime {
          *
          * Starts a background import from an uploaded CSV file.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
          */
         public Models.ImportsRunDto importsUploadCsv(Models.ImportsUploadCsvRequest body, RequestOptions options) {
             return c.request("POST", "/v1/imports/csv", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ImportsRunDto>() {});
         }
         public Models.ImportsRunDto importsUploadCsv(Models.ImportsUploadCsvRequest body) { return importsUploadCsv(body, null); }
+
+        /**
+         * Create link aliases in bulk
+         *
+         * Creates up to 500 link aliases at once; all or none.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+         */
+        public Models.LinkAliasesBulkResponse linkAliasesBulk(Models.LinkAliasBulkRequest body, RequestOptions options) {
+            return c.request("POST", "/v1/link-aliases/bulk", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.LinkAliasesBulkResponse>() {});
+        }
+        public Models.LinkAliasesBulkResponse linkAliasesBulk(Models.LinkAliasBulkRequest body) { return linkAliasesBulk(body, null); }
+
+        /**
+         * Create a link alias
+         *
+         * Makes an old link path such as /ada/30min open one of your event types.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+         */
+        public Models.LinkAliasDto linkAliasesCreate(Models.LinkAliasCreate2 body, RequestOptions options) {
+            return c.request("POST", "/v1/link-aliases", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.LinkAliasDto>() {});
+        }
+        public Models.LinkAliasDto linkAliasesCreate(Models.LinkAliasCreate2 body) { return linkAliasesCreate(body, null); }
+
+        /**
+         * Delete a link alias
+         *
+         * The old path stops opening the event type.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+         */
+        public Models.Ok linkAliasesDelete(String id, RequestOptions options) {
+            return c.request("DELETE", "/v1/link-aliases/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
+        }
+        public Models.Ok linkAliasesDelete(String id) { return linkAliasesDelete(id, null); }
+
+        public static final class LinkAliasesListParams {
+            public String source;
+            public LinkAliasesListParams source(String v) { this.source = v; return this; }
+            public String cursor;
+            public LinkAliasesListParams cursor(String v) { this.cursor = v; return this; }
+            public Long limit;
+            public LinkAliasesListParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("source", source);
+                q.put("cursor", cursor);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * List link aliases
+         *
+         * Lists your link aliases, optionally of one source.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+         */
+        public Models.LinkAliasesBulkResponse linkAliasesList(LinkAliasesListParams params, RequestOptions options) {
+            return c.request("GET", "/v1/link-aliases", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.LinkAliasesBulkResponse>() {});
+        }
+        public Models.LinkAliasesBulkResponse linkAliasesList(LinkAliasesListParams params) { return linkAliasesList(params, null); }
+
+        /** Iterates every item of {@code linkAliasesList}, fetching pages as needed. */
+        public Iterable<Models.LinkAliasDto> linkAliasesListIter(LinkAliasesListParams params, RequestOptions options) {
+            return c.paginate("/v1/link-aliases", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), options, new com.fasterxml.jackson.core.type.TypeReference<Runtime.Page<Models.LinkAliasDto>>() {});
+        }
+
+        public static final class LinkAliasesResolveParams {
+            public String path;
+            public LinkAliasesResolveParams path(String v) { this.path = v; return this; }
+            public String host;
+            public LinkAliasesResolveParams host(String v) { this.host = v; return this; }
+            public String query;
+            public LinkAliasesResolveParams query(String v) { this.query = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("path", path);
+                q.put("host", host);
+                q.put("query", query);
+                return q;
+            }
+        }
+
+        /**
+         * Resolve a link alias
+         *
+         * Public. Turns an alias path into the booking page it opens, with the source tool's query parameters translated to booker prefill parameters.
+         *
+         * No authentication.
+         */
+        public Models.LinkAliasResolveDto linkAliasesResolve(LinkAliasesResolveParams params, RequestOptions options) {
+            return c.request("GET", "/v1/public/link-aliases/resolve", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.LinkAliasResolveDto>() {});
+        }
+        public Models.LinkAliasResolveDto linkAliasesResolve(LinkAliasesResolveParams params) { return linkAliasesResolve(params, null); }
 
         public static final class ListDomainsParams {
             public String cursor;
@@ -11367,7 +11827,7 @@ public final class Calendoro extends Runtime {
          *
          * Starts building an export of the organization's data in the background.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `exports:read` scope.
          */
         public Models.OrgsDataExportDto orgsCreateDataExport(RequestOptions options) {
             return c.request("POST", "/v1/data-exports", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.OrgsDataExportDto>() {});
@@ -11379,7 +11839,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates a short-lived link to a finished data export.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `exports:read` scope.
          */
         public Models.OrgsDataExportLinkDto orgsCreateDataExportLink(String id, RequestOptions options) {
             return c.request("POST", "/v1/data-exports/{id}/link", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.OrgsDataExportLinkDto>() {});
@@ -11660,7 +12120,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists requested exports of the organization's data and their progress.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `exports:read` scope.
          */
         public Models.OrgsListDataExportsResponse orgsListDataExports(OrgsListDataExportsParams params, RequestOptions options) {
             return c.request("GET", "/v1/data-exports", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.OrgsListDataExportsResponse>() {});
@@ -11947,7 +12407,7 @@ public final class Calendoro extends Runtime {
          *
          * Goes back to the deployment's shared SMS sender.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParitySmsSenderDto parityDeleteSmsSender(RequestOptions options) {
             return c.request("DELETE", "/v1/parity/sms-sender", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParitySmsSenderDto>() {});
@@ -11959,7 +12419,7 @@ public final class Calendoro extends Runtime {
          *
          * Says whether the organization sends texts from its own Twilio number. Never returns the token.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ParitySmsSenderDto parityGetSmsSender(RequestOptions options) {
             return c.request("GET", "/v1/parity/sms-sender", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParitySmsSenderDto>() {});
@@ -11971,7 +12431,7 @@ public final class Calendoro extends Runtime {
          *
          * Makes the organization's texts go out from its own Twilio account and number.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParitySmsSenderDto parityPutSmsSender(Models.ParityPutSmsSenderRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/sms-sender", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParitySmsSenderDto>() {});
@@ -11989,7 +12449,7 @@ public final class Calendoro extends Runtime {
          *
          * Says whether an event type's booking page is open, password protected or for organization members only.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.ParityPageAccessDto parityGetPageAccess(String id, RequestOptions options) {
             return c.request("GET", "/v1/parity/event-types/{id}/access", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityPageAccessDto>() {});
@@ -12013,7 +12473,7 @@ public final class Calendoro extends Runtime {
          *
          * Locks or opens an event type's booking page. A locked page also leaves the site listing and search results.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.ParityPageAccessDto parityPutPageAccess(String id, Models.ParityPutPageAccessRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/event-types/{id}/access", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityPageAccessDto>() {});
@@ -12027,10 +12487,10 @@ public final class Calendoro extends Runtime {
          *
          * No authentication.
          */
-        public Models.ParityPageProofDto parityUnlockPage(String id, Models.AccountsPasswordRequest body, RequestOptions options) {
+        public Models.ParityPageProofDto parityUnlockPage(String id, Models.ParityUnlockPageRequest body, RequestOptions options) {
             return c.request("POST", "/v1/public/page-access/{id}/unlock", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityPageProofDto>() {});
         }
-        public Models.ParityPageProofDto parityUnlockPage(String id, Models.AccountsPasswordRequest body) { return parityUnlockPage(id, body, null); }
+        public Models.ParityPageProofDto parityUnlockPage(String id, Models.ParityUnlockPageRequest body) { return parityUnlockPage(id, body, null); }
 
     }
 
@@ -12043,7 +12503,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the address /alice+bob where the chosen people all attend, at times they are all free. Each person must be in the caller's organization and allow group links. Nothing is created; the address works when typed by hand too.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.ParityGroupLinkDto parityCreateGroupLink(Models.ParityCreateGroupLinkRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/group-links", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityGroupLinkDto>() {});
@@ -12055,7 +12515,7 @@ public final class Calendoro extends Runtime {
          *
          * Deletes the stored token. Tasks already imported stay in the planner.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok parityDeleteTaskSource(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/parity/task-sources/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -12067,7 +12527,7 @@ public final class Calendoro extends Runtime {
          *
          * Reads the caller's open tasks from Todoist, Asana, Linear, ClickUp or Jira and puts them in the planner. Without keepSyncing the token is used once and not stored; with it the token is stored sealed, the import repeats every 30 minutes, and each task is marked done in the provider once its planned block has run.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `imports:write` scope.
          */
         public Models.ParityImportTasksDto parityImportTasks(Models.ParityImportTasksRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/task-imports", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityImportTasksDto>() {});
@@ -12092,7 +12552,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the task providers the caller keeps in sync, with when each last synced and its last error.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ParityListTaskSourcesResponse parityListTaskSources(ParityListTaskSourcesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/task-sources", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListTaskSourcesResponse>() {});
@@ -12128,7 +12588,7 @@ public final class Calendoro extends Runtime {
          *
          * Counts bookings, cancellations and customers per location over a period.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `analytics:read` scope.
          */
         public Models.ParityLocationRollupResponse parityLocationRollup(ParityLocationRollupParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/location-rollup", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityLocationRollupResponse>() {});
@@ -12551,7 +13011,7 @@ public final class Calendoro extends Runtime {
          *
          * Starts a time entry for the signed-in person. Fails if one is already open.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `services:write` scope.
          */
         public Models.RetailTimeEntryDto retailClockIn(RequestOptions options) {
             return c.request("POST", "/v1/retail/clock/in", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RetailTimeEntryDto>() {});
@@ -12563,7 +13023,7 @@ public final class Calendoro extends Runtime {
          *
          * Ends the signed-in person's open time entry.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `services:write` scope.
          */
         public Models.RetailTimeEntryDto retailClockOut(RequestOptions options) {
             return c.request("POST", "/v1/retail/clock/out", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RetailTimeEntryDto>() {});
@@ -12690,7 +13150,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the signed-in person's open time entry, if they are clocked in.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `services:read` scope.
          */
         public Models.RetailClockDto retailMyClock(RequestOptions options) {
             return c.request("GET", "/v1/retail/clock", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RetailClockDto>() {});
@@ -12797,7 +13257,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops a relay that is still going.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ideas2RelayDto ideas2CancelRelay(String id, RequestOptions options) {
             return c.request("POST", "/v1/ideas2/relays/{id}/cancel", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2RelayDto>() {});
@@ -12809,7 +13269,7 @@ public final class Calendoro extends Runtime {
          *
          * Asks each person in turn to narrow the times, then books what remains.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ideas2RelayDto ideas2CreateRelay(Models.Ideas2CreateRelayRequest body, RequestOptions options) {
             return c.request("POST", "/v1/ideas2/relays", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2RelayDto>() {});
@@ -12821,7 +13281,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the caller's weekly limit.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok ideas2DeleteBudget(RequestOptions options) {
             return c.request("DELETE", "/v1/ideas2/budget", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -12843,7 +13303,7 @@ public final class Calendoro extends Runtime {
          *
          * Shows how evenly a team event's meetings went to its hosts, compared with an even share.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.Ideas2FairnessDto ideas2GetFairness(String id, Ideas2GetFairnessParams params, RequestOptions options) {
             return c.request("GET", "/v1/ideas2/fairness/{id}", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2FairnessDto>() {});
@@ -12921,7 +13381,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns slot swap, budget, context pack and related settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.Ideas2SettingsDto ideas2GetSettings(RequestOptions options) {
             return c.request("GET", "/v1/ideas2/settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2SettingsDto>() {});
@@ -12946,7 +13406,7 @@ public final class Calendoro extends Runtime {
          *
          * Shows who carries out-of-hours meetings in a series and suggests a time or rotation that shares it better.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.Ideas2TimezoneDto ideas2GetTimezoneFairness(String id, Ideas2GetTimezoneFairnessParams params, RequestOptions options) {
             return c.request("GET", "/v1/ideas2/series/{id}/timezone-fairness", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2TimezoneDto>() {});
@@ -12971,7 +13431,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists calendar sync problems that may have affected availability.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.Ideas2ListIncidentsResponse ideas2ListIncidents(Ideas2ListIncidentsParams params, RequestOptions options) {
             return c.request("GET", "/v1/ideas2/calendar-incidents", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2ListIncidentsResponse>() {});
@@ -13001,7 +13461,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists bookings that pass from person to person until a time suits everyone.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.Ideas2ListRelaysResponse ideas2ListRelays(Ideas2ListRelaysParams params, RequestOptions options) {
             return c.request("GET", "/v1/ideas2/relays", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2ListRelaysResponse>() {});
@@ -13031,7 +13491,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists recurring meeting series that can be checked for time zone fairness.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.Ideas2ListSeriesResponse ideas2ListSeries(Ideas2ListSeriesParams params, RequestOptions options) {
             return c.request("GET", "/v1/ideas2/series", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2ListSeriesResponse>() {});
@@ -13048,7 +13508,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets how much meeting time the caller wants each week.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ideas2BudgetDto ideas2PutBudget(Models.Ideas2PutBudgetRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ideas2/budget", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2BudgetDto>() {});
@@ -13060,7 +13520,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets what context is prepared for the caller before meetings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ideas2ContextPackDto ideas2PutContextPack(Models.Ideas2PutContextPackRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ideas2/context-pack", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2ContextPackDto>() {});
@@ -13072,7 +13532,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets the organization's defaults for these features.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ideas2SettingsDto ideas2PutOrgSettings(Models.Ideas2PutOrgSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/ideas2/settings/organization", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ideas2SettingsDto>() {});
@@ -13134,10 +13594,10 @@ public final class Calendoro extends Runtime {
          *
          * No authentication.
          */
-        public Models.IdeasReceiptDto ideasIssuePublicReceipt(String id, Models.IdeasPublicReceiptRequest body, RequestOptions options) {
+        public Models.IdeasReceiptDto ideasIssuePublicReceipt(String id, Models.ClaimParams body, RequestOptions options) {
             return c.request("POST", "/v1/public/ideas/bookings/{id}/receipt", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.IdeasReceiptDto>() {});
         }
-        public Models.IdeasReceiptDto ideasIssuePublicReceipt(String id, Models.IdeasPublicReceiptRequest body) { return ideasIssuePublicReceipt(id, body, null); }
+        public Models.IdeasReceiptDto ideasIssuePublicReceipt(String id, Models.ClaimParams body) { return ideasIssuePublicReceipt(id, body, null); }
 
         /**
          * Issue a booking receipt
@@ -14782,7 +15242,7 @@ public final class Calendoro extends Runtime {
          *
          * Takes a waiting invitee's request and returns the meeting link.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsInstantRequestDto2 recordingsAcceptInstant(String id, RequestOptions options) {
             return c.request("POST", "/v1/recordings-instant/requests/{id}/accept", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsInstantRequestDto2>() {});
@@ -14794,7 +15254,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a consent URL for the extra calendar permission recordings need.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto recordingsAuthorizeCalendarScopes(String provider, RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/calendar-scopes/{provider}/authorize", java.util.Map.of("provider", provider), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -14806,7 +15266,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns RingCentral's consent URL. Refused when the server has no RINGCENTRAL_CLIENT_ID/SECRET.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto recordingsAuthorizeRingcentral(RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/connections/ringcentral/authorize", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -14818,7 +15278,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns Tandem's, Jelly's or Lyra's consent URL. Refused when the server has no OAuth app registered with that provider.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto recordingsAuthorizeRoom(String provider, RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/rooms/{provider}/authorize", java.util.Map.of("provider", provider), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -14830,7 +15290,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns Webex's consent URL.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.AccountsSocialUrlDto recordingsAuthorizeWebex(RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/connections/webex/authorize", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -14842,7 +15302,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges RingCentral's code and state for a connection, so event types can give each booking a RingCentral Video bridge.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsConnectionDto recordingsCompleteRingcentral(Models.AppsSlackCompleteRequest body, RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/connections/ringcentral/complete", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsConnectionDto>() {});
@@ -14854,7 +15314,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges the provider's code and state for the caller's token, which is refreshed before it expires.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsRoomCredentialDto recordingsCompleteRoom(String provider, Models.AppsSlackCompleteRequest body, RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/rooms/{provider}/complete", java.util.Map.of("provider", provider), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsRoomCredentialDto>() {});
@@ -14866,7 +15326,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges Webex's code and state for a connection and registers for its recordings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsConnectionDto recordingsCompleteWebex(Models.AppsSlackCompleteRequest body, RequestOptions options) {
             return c.request("POST", "/v1/recordings-settings/connections/webex/complete", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsConnectionDto>() {});
@@ -14878,7 +15338,7 @@ public final class Calendoro extends Runtime {
          *
          * Tells a waiting invitee the host cannot meet.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsInstantRequestDto2 recordingsDeclineInstant(String id, RequestOptions options) {
             return c.request("POST", "/v1/recordings-instant/requests/{id}/decline", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsInstantRequestDto2>() {});
@@ -14902,7 +15362,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops bringing in recordings from that account.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok recordingsDeleteConnection(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/recordings-settings/connections/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -14914,7 +15374,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the caller's token for a room provider. New bookings no longer get a room there.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok recordingsDeleteRoomCredential(String provider, RequestOptions options) {
             return c.request("DELETE", "/v1/recordings-settings/rooms/{provider}", java.util.Map.of("provider", provider), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -14950,7 +15410,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns whether invitees can request an instant meeting.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsInstantSettingsDto recordingsGetInstantSettings(RequestOptions options) {
             return c.request("GET", "/v1/recordings-settings/instant", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsInstantSettingsDto>() {});
@@ -14996,7 +15456,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns how long recordings are kept.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsRetentionDto recordingsGetRetention(RequestOptions options) {
             return c.request("GET", "/v1/recordings-settings/retention", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsRetentionDto>() {});
@@ -15054,7 +15514,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists accounts connected for recordings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsListConnectionsResponse recordingsListConnections(RecordingsListConnectionsParams params, RequestOptions options) {
             return c.request("GET", "/v1/recordings-settings/connections", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsListConnectionsResponse>() {});
@@ -15084,7 +15544,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns whether each event type records and asks consent.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsListEventSettingsResponse recordingsListEventSettings(RecordingsListEventSettingsParams params, RequestOptions options) {
             return c.request("GET", "/v1/recordings-settings/event-types", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsListEventSettingsResponse>() {});
@@ -15114,7 +15574,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists invitees waiting to meet right now.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsListInstantRequestsResponse recordingsListInstantRequests(RecordingsListInstantRequestsParams params, RequestOptions options) {
             return c.request("GET", "/v1/recordings-instant/requests", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsListInstantRequestsResponse>() {});
@@ -15144,7 +15604,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists who a recording's recap was shared with.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `recordings:read` scope.
          */
         public Models.RecordingsListRecapSharesResponse recordingsListRecapShares(String id, RecordingsListRecapSharesParams params, RequestOptions options) {
             return c.request("GET", "/v1/recordings/{id}/shares", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsListRecapSharesResponse>() {});
@@ -15174,7 +15634,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the room providers (Huddle01, Nextcloud Talk and others) the caller has connected, without their secrets.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsListRoomCredentialsResponse recordingsListRoomCredentials(RecordingsListRoomCredentialsParams params, RequestOptions options) {
             return c.request("GET", "/v1/recordings-settings/rooms", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsListRoomCredentialsResponse>() {});
@@ -15204,7 +15664,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists recaps teammates shared with the caller or with the whole workspace.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `recordings:read` scope.
          */
         public Models.RecordingsListSharedRecapsResponse recordingsListSharedRecaps(RecordingsListSharedRecapsParams params, RequestOptions options) {
             return c.request("GET", "/v1/recaps/shared", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsListSharedRecapsResponse>() {});
@@ -15243,7 +15703,7 @@ public final class Calendoro extends Runtime {
          *
          * Shows which recording providers are available and ready.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.RecordingsProviderStatusDto recordingsProviderStatus(RequestOptions options) {
             return c.request("GET", "/v1/recordings-settings/providers", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsProviderStatusDto>() {});
@@ -15267,7 +15727,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds the recap and action items as a task on the invitee's record in a connected CRM.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsPushRecapResponse recordingsPushRecapToCrm(String id, Models.RecordingsPushRecapRequest body, RequestOptions options) {
             return c.request("POST", "/v1/recordings/{id}/crm", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsPushRecapResponse>() {});
@@ -15279,7 +15739,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets whether an event type records and asks consent.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsEventSettingsDto recordingsPutEventSettings(String id, Models.RecordingsPutEventSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/recordings-settings/event-types/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsEventSettingsDto>() {});
@@ -15291,7 +15751,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns instant meeting requests on or off.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsInstantSettingsDto recordingsPutInstantSettings(Models.RecordingsInstantSettingsDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/recordings-settings/instant", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsInstantSettingsDto>() {});
@@ -15303,7 +15763,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets how long recordings are kept before deletion.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsRetentionDto recordingsPutRetention(Models.RecordingsRetentionDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/recordings-settings/retention", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsRetentionDto>() {});
@@ -15315,7 +15775,7 @@ public final class Calendoro extends Runtime {
          *
          * Stores the caller's token for a room provider so their bookings get a room there. Replaces an earlier token for the same provider.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.RecordingsRoomCredentialDto recordingsPutRoomCredential(Object body, RequestOptions options) {
             return c.request("PUT", "/v1/recordings-settings/rooms", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsRoomCredentialDto>() {});
@@ -15327,7 +15787,7 @@ public final class Calendoro extends Runtime {
          *
          * Revokes one share. An email already sent cannot be recalled.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.Ok recordingsRevokeRecapShare(String id, String shareId, RequestOptions options) {
             return c.request("DELETE", "/v1/recordings/{id}/shares/{shareId}", java.util.Map.of("id", id, "shareId", shareId), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -15351,7 +15811,7 @@ public final class Calendoro extends Runtime {
          *
          * Shares a finished recap with a teammate, the whole workspace, a public link (returned once) or by email. Only the recap and action items are shared, never the transcript or recording.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `bookings:write` scope.
          */
         public Models.RecordingsShareRecapResponse recordingsShareRecap(String id, Object body, RequestOptions options) {
             return c.request("POST", "/v1/recordings/{id}/shares", java.util.Map.of("id", id), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RecordingsShareRecapResponse>() {});
@@ -15405,7 +15865,7 @@ public final class Calendoro extends Runtime {
          *
          * Makes a booking link for one candidate's application and one interview of the job's plan. Booking through it records the interview on the application in Greenhouse (Harvest API v3), moves it on reschedule and deletes it on cancel. Needs Greenhouse connected under Tools > Connections (412 not_connected otherwise).
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.CrmGreenhouseLinkDto crmCreateGreenhouseLink(Models.CrmCreateGreenhouseLinkRequest body, RequestOptions options) {
             return c.request("POST", "/v1/crm/greenhouse/links", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmGreenhouseLinkDto>() {});
@@ -15417,7 +15877,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes a candidate link. An interview already recorded in Greenhouse stays there.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.Ok crmDeleteGreenhouseLink(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/crm/greenhouse/links/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -15429,7 +15889,7 @@ public final class Calendoro extends Runtime {
          *
          * For a booking made through a candidate link, the candidate's name, the application and the scorecard link interviewers use. Only the booking's hosts and bookings:manage_all see it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CrmGreenhouseBookingDto crmGetGreenhouseBooking(String id, RequestOptions options) {
             return c.request("GET", "/v1/crm/greenhouse/bookings/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmGreenhouseBookingDto>() {});
@@ -15454,7 +15914,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the candidate scheduling links the caller made (all of the organization's for integration admins), with each link's booking page URL, whether it was booked and whether the interview reached Greenhouse.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.CrmListGreenhouseLinksResponse crmListGreenhouseLinks(CrmListGreenhouseLinksParams params, RequestOptions options) {
             return c.request("GET", "/v1/crm/greenhouse/links", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CrmListGreenhouseLinksResponse>() {});
@@ -15614,7 +16074,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a secret link a CRM flow can call when a record appears, so routing doesn't wait for the poll.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `routing:read` scope.
          */
         public Models.AccountsSocialUrlDto parityGetRouterTrigger(String id, RequestOptions options) {
             return c.request("GET", "/v1/parity/record-routers/{id}/trigger", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -15648,7 +16108,7 @@ public final class Calendoro extends Runtime {
          *
          * The assignee takes a routed CRM record, which stops its SLA timer.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `routing:write` scope.
          */
         public Models.RoutingRecordAssignmentDto routingAcceptRecordAssignment(String id, RequestOptions options) {
             return c.request("POST", "/v1/routing/record-assignments/{id}/accept", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.RoutingRecordAssignmentDto>() {});
@@ -15991,7 +16451,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the messages with one phone number and marks them read.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.SmsGetInboxThreadResponse smsGetInboxThread(String phone, SmsGetInboxThreadParams params, RequestOptions options) {
             return c.request("GET", "/v1/sms/inbox/{phone}", java.util.Map.of("phone", phone), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsGetInboxThreadResponse>() {});
@@ -16003,7 +16463,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the line appended to booking texts, for example how to opt out.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.SmsLegalDisclaimerDto smsGetLegalDisclaimer(RequestOptions options) {
             return c.request("GET", "/v1/sms/legal-disclaimer", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsLegalDisclaimerDto>() {});
@@ -16015,7 +16475,7 @@ public final class Calendoro extends Runtime {
          *
          * Texts a reply to a number that wrote in. Opted-out numbers are refused.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.SmsInboxMessageDto smsInboxReply(String phone, Models.SmsInboxReplyRequest body, RequestOptions options) {
             return c.request("POST", "/v1/sms/inbox/{phone}", java.util.Map.of("phone", phone), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsInboxMessageDto>() {});
@@ -16040,7 +16500,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the latest message of each phone number that texted the organization, with unread counts.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.SmsListInboxThreadsResponse smsListInboxThreads(SmsListInboxThreadsParams params, RequestOptions options) {
             return c.request("GET", "/v1/sms/inbox", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsListInboxThreadsResponse>() {});
@@ -16052,12 +16512,102 @@ public final class Calendoro extends Runtime {
          *
          * Sets the line appended to booking texts. At most 160 characters; empty removes it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.SmsLegalDisclaimerDto smsPutLegalDisclaimer(Models.SmsLegalDisclaimerDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/sms/legal-disclaimer", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SmsLegalDisclaimerDto>() {});
         }
         public Models.SmsLegalDisclaimerDto smsPutLegalDisclaimer(Models.SmsLegalDisclaimerDto2 body) { return smsPutLegalDisclaimer(body, null); }
+
+    }
+
+    public static final class SearchResource {
+        private final Runtime c;
+        SearchResource(Runtime c) { this.c = c; }
+
+        public static final class AppsSearchBookingsParams {
+            public String inviteeEmail;
+            public AppsSearchBookingsParams inviteeEmail(String v) { this.inviteeEmail = v; return this; }
+            public String externalId;
+            public AppsSearchBookingsParams externalId(String v) { this.externalId = v; return this; }
+            public String status;
+            public AppsSearchBookingsParams status(String v) { this.status = v; return this; }
+            public Long limit;
+            public AppsSearchBookingsParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("inviteeEmail", inviteeEmail);
+                q.put("externalId", externalId);
+                q.put("status", status);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * Search bookings
+         *
+         * Finds bookings by invitee email, your externalId or status. Returns an empty list when nothing matches, never 404, so automation tools can branch on it.
+         *
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+         */
+        public Models.OrgsGroupMeetingsResponse appsSearchBookings(AppsSearchBookingsParams params, RequestOptions options) {
+            return c.request("GET", "/v1/search/bookings", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.OrgsGroupMeetingsResponse>() {});
+        }
+        public Models.OrgsGroupMeetingsResponse appsSearchBookings(AppsSearchBookingsParams params) { return appsSearchBookings(params, null); }
+
+        public static final class AppsSearchContactsParams {
+            public String email;
+            public AppsSearchContactsParams email(String v) { this.email = v; return this; }
+            public Long limit;
+            public AppsSearchContactsParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("email", email);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * Search contacts
+         *
+         * Finds contacts by email. Returns an empty list when nothing matches, never 404.
+         *
+         * Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+         */
+        public Models.AppsSearchContactsResponse appsSearchContacts(AppsSearchContactsParams params, RequestOptions options) {
+            return c.request("GET", "/v1/search/contacts", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AppsSearchContactsResponse>() {});
+        }
+        public Models.AppsSearchContactsResponse appsSearchContacts(AppsSearchContactsParams params) { return appsSearchContacts(params, null); }
+
+        public static final class AppsSearchEventTypesParams {
+            public String slug;
+            public AppsSearchEventTypesParams slug(String v) { this.slug = v; return this; }
+            public String title;
+            public AppsSearchEventTypesParams title(String v) { this.title = v; return this; }
+            public Long limit;
+            public AppsSearchEventTypesParams limit(Long v) { this.limit = v; return this; }
+            java.util.Map<String, Object> toQuery() {
+                java.util.Map<String, Object> q = new java.util.LinkedHashMap<>();
+                q.put("slug", slug);
+                q.put("title", title);
+                q.put("limit", limit);
+                return q;
+            }
+        }
+
+        /**
+         * Search event types
+         *
+         * Finds event types by slug or by part of the title. Returns an empty list when nothing matches, never 404.
+         *
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+         */
+        public Models.ListEventTypesResponse appsSearchEventTypes(AppsSearchEventTypesParams params, RequestOptions options) {
+            return c.request("GET", "/v1/search/event-types", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ListEventTypesResponse>() {});
+        }
+        public Models.ListEventTypesResponse appsSearchEventTypes(AppsSearchEventTypesParams params) { return appsSearchEventTypes(params, null); }
 
     }
 
@@ -16070,7 +16620,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the organization's sign-in and password rules: idle timeout, emailed sign-in codes, social sign-in, password length and character rules, and how long old bookings are kept.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.AccountsOrgPolicy accountsGetOrganizationPolicy(RequestOptions options) {
             return c.request("GET", "/v1/organization/policy", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsOrgPolicy>() {});
@@ -16082,7 +16632,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes the organization's sign-in and password rules. Owners only. New password rules apply the next time a password is set.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.AccountsOrgPolicy accountsPutOrganizationPolicy(Models.AccountsOrgPolicy2 body, RequestOptions options) {
             return c.request("PUT", "/v1/organization/policy", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsOrgPolicy>() {});
@@ -16146,7 +16696,7 @@ public final class Calendoro extends Runtime {
          *
          * Adds a SAML or OIDC identity provider.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Object createSsoConnection(Object body, RequestOptions options) {
             return c.request("POST", "/v1/sso/connections", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Object>() {});
@@ -16158,7 +16708,7 @@ public final class Calendoro extends Runtime {
          *
          * Registers an email domain and returns the DNS record that proves ownership.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.SsoDomainDto createSsoDomain(Models.SsoCreateDomainRequest body, RequestOptions options) {
             return c.request("POST", "/v1/sso/domains", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SsoDomainDto>() {});
@@ -16170,7 +16720,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes an identity provider. Users relying on it can no longer sign in through it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.Ok deleteSsoConnection(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/sso/connections/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16182,7 +16732,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops routing that domain's users to single sign-on.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.Ok deleteSsoDomain(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/sso/domains/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16194,7 +16744,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns whether single sign-on is on and enforced for the organization.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.SsoSettingsDto getSsoSettings(RequestOptions options) {
             return c.request("GET", "/v1/sso/settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SsoSettingsDto>() {});
@@ -16249,7 +16799,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists SAML and OIDC identity provider connections.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.ListSsoConnectionsResponse listSsoConnections(ListSsoConnectionsParams params, RequestOptions options) {
             return c.request("GET", "/v1/sso/connections", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ListSsoConnectionsResponse>() {});
@@ -16279,7 +16829,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists email domains claimed for single sign-on and whether they are verified.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.ListSsoDomainsResponse listSsoDomains(ListSsoDomainsParams params, RequestOptions options) {
             return c.request("GET", "/v1/sso/domains", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ListSsoDomainsResponse>() {});
@@ -16344,7 +16894,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks an identity provider's settings without changing anything.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.AccountsSocialUrlDto testSsoConnection(String id, RequestOptions options) {
             return c.request("POST", "/v1/sso/connections/{id}/test", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -16368,7 +16918,7 @@ public final class Calendoro extends Runtime {
          *
          * Refuses future public bookings from an email or domain.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.TrustBlocklistEntryDto trustAddBlocklist(Models.TrustAddBlocklistRequest body, RequestOptions options) {
             return c.request("POST", "/v1/trust/blocklist", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustBlocklistEntryDto>() {});
@@ -16380,7 +16930,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the provider's consent URL for connecting a sending mailbox.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.AccountsSocialUrlDto trustAuthorizeMailSender(String provider, RequestOptions options) {
             return c.request("POST", "/v1/trust/mail-sender/{provider}/authorize", java.util.Map.of("provider", provider), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.AccountsSocialUrlDto>() {});
@@ -16392,7 +16942,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks URLs against the unsafe-site list. Event types with flagged links cannot be saved.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.TrustCheckLinksDto trustCheckLinks(Models.TrustCheckLinksRequest body, RequestOptions options) {
             return c.request("POST", "/v1/trust/check-links", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustCheckLinksDto>() {});
@@ -16404,7 +16954,7 @@ public final class Calendoro extends Runtime {
          *
          * Exchanges the provider's code and state for a sending mailbox.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.TrustMailSenderDto trustCompleteMailSender(String provider, Models.TrustCompleteMailSenderRequest body, RequestOptions options) {
             return c.request("POST", "/v1/trust/mail-sender/{provider}/complete", java.util.Map.of("provider", provider), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustMailSenderDto>() {});
@@ -16416,7 +16966,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns off LDAP sign-in.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.Ok trustDeleteLdap(RequestOptions options) {
             return c.request("DELETE", "/v1/trust/ldap", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16428,7 +16978,7 @@ public final class Calendoro extends Runtime {
          *
          * Stops sending through the connected mailbox.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok trustDeleteMailSender(RequestOptions options) {
             return c.request("DELETE", "/v1/trust/mail-sender", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16440,7 +16990,7 @@ public final class Calendoro extends Runtime {
          *
          * Goes back to the default mail sender.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok trustDeleteSmtp(RequestOptions options) {
             return c.request("DELETE", "/v1/trust/smtp", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16492,7 +17042,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns whether HIPAA mode is available and on, the current BAA template and its acceptance, and the vendor groups it refuses.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustHipaaDto trustGetHipaa(RequestOptions options) {
             return c.request("GET", "/v1/trust/hipaa", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustHipaaDto>() {});
@@ -16504,7 +17054,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns directory settings for LDAP sign-in; the bind password is never returned.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustGetLdapResponse trustGetLdap(RequestOptions options) {
             return c.request("GET", "/v1/trust/ldap", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustGetLdapResponse>() {});
@@ -16516,7 +17066,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the cookie banner switch and the privacy page text shown on the organization's booking pages.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustLegalDto trustGetLegal(RequestOptions options) {
             return c.request("GET", "/v1/trust/legal", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustLegalDto>() {});
@@ -16528,7 +17078,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the connected Google or Microsoft mailbox that sends email.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustMailSenderDto trustGetMailSender(RequestOptions options) {
             return c.request("GET", "/v1/trust/mail-sender", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustMailSenderDto>() {});
@@ -16540,7 +17090,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns bot protection and invitee verification settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustSettingsDto trustGetSettings(RequestOptions options) {
             return c.request("GET", "/v1/trust/settings", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustSettingsDto>() {});
@@ -16552,7 +17102,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns the organization's own SMTP server settings; the password is never returned.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustGetSmtpResponse trustGetSmtp(RequestOptions options) {
             return c.request("GET", "/v1/trust/smtp", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustGetSmtpResponse>() {});
@@ -16577,7 +17127,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists emails and domains that may not book.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:read` scope.
          */
         public Models.TrustListBlocklistResponse trustListBlocklist(TrustListBlocklistParams params, RequestOptions options) {
             return c.request("GET", "/v1/trust/blocklist", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustListBlocklistResponse>() {});
@@ -16682,7 +17232,7 @@ public final class Calendoro extends Runtime {
          *
          * Configures LDAP sign-in for the organization.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.TrustLdapDto trustPutLdap(Models.TrustPutLdapRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/trust/ldap", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustLdapDto>() {});
@@ -16694,7 +17244,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns the cookie banner on or off and sets the privacy page text.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.TrustLegalDto trustPutLegal(Models.TrustLegalDto2 body, RequestOptions options) {
             return c.request("PUT", "/v1/trust/legal", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustLegalDto>() {});
@@ -16706,7 +17256,7 @@ public final class Calendoro extends Runtime {
          *
          * Sends the organization's email through its own SMTP server.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.TrustSmtpDto trustPutSmtp(Models.TrustPutSmtpRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/trust/smtp", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustSmtpDto>() {});
@@ -16718,7 +17268,7 @@ public final class Calendoro extends Runtime {
          *
          * Takes an entry off the blocklist.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok trustRemoveBlocklist(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/trust/blocklist/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16742,7 +17292,7 @@ public final class Calendoro extends Runtime {
          *
          * Seals every free-text booking answer, audits reads of booking and client records, and refuses vendors without a BAA while on.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.TrustHipaaDto trustSetHipaa(Models.AdminSetFlagRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/trust/hipaa", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustHipaaDto>() {});
@@ -16754,7 +17304,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks that the directory can be reached and bound to.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.Ok trustTestLdap(RequestOptions options) {
             return c.request("POST", "/v1/trust/ldap/test", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16766,7 +17316,7 @@ public final class Calendoro extends Runtime {
          *
          * Sends a test message through the configured SMTP server.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.Ok trustTestSmtp(RequestOptions options) {
             return c.request("POST", "/v1/trust/smtp/test", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -16778,7 +17328,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes bot protection and invitee verification settings for public pages.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `organizations:write` scope.
          */
         public Models.TrustSettingsDto trustUpdateSettings(Models.TrustUpdateSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/trust/settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.TrustSettingsDto>() {});
@@ -16790,7 +17340,7 @@ public final class Calendoro extends Runtime {
          *
          * Changes an identity provider's settings.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Object updateSsoConnection(String id, Models.SsoUpdateConnectionRequest body, RequestOptions options) {
             return c.request("PATCH", "/v1/sso/connections/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Object>() {});
@@ -16802,7 +17352,7 @@ public final class Calendoro extends Runtime {
          *
          * Turns SSO on or off or enforces it. Enforcing it blocks password sign-in for covered users.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.SsoSettingsDto updateSsoSettings(Models.SsoUpdateSettingsRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/sso/settings", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SsoSettingsDto>() {});
@@ -16814,7 +17364,7 @@ public final class Calendoro extends Runtime {
          *
          * Checks the DNS record and marks the domain verified when it matches.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `sso:write` scope.
          */
         public Models.SsoDomainDto verifySsoDomain(String id, RequestOptions options) {
             return c.request("POST", "/v1/sso/domains/{id}/verify", java.util.Map.of("id", id), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.SsoDomainDto>() {});
@@ -16848,7 +17398,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists recorded patch tests for an event type, newest first.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.ParityListPatchTestsResponse parityListPatchTests(ParityListPatchTestsParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/patch-tests", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListPatchTestsResponse>() {});
@@ -16878,7 +17428,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists staff members whose length or price differs for this event type.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:read` scope.
          */
         public Models.ParityListStaffOverridesResponse parityListStaffOverrides(String id, ParityListStaffOverridesParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/event-types/{id}/staff-overrides", java.util.Map.of("id", id), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListStaffOverridesResponse>() {});
@@ -16895,7 +17445,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets how long this event type takes and what it costs with one staff member. Both null removes it.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.ParityStaffOverrideDto parityPutStaffOverride(String id, Models.ParityPutStaffOverrideRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/event-types/{id}/staff-overrides", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityStaffOverrideDto>() {});
@@ -16907,7 +17457,7 @@ public final class Calendoro extends Runtime {
          *
          * Records that a client had a patch test, which the event type's patchTestMaxDays setting checks at booking.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `event_types:write` scope.
          */
         public Models.ParityPatchTestDto parityRecordPatchTest(Models.ParityRecordPatchTestRequest body, RequestOptions options) {
             return c.request("POST", "/v1/parity/patch-tests", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityPatchTestDto>() {});
@@ -17421,7 +17971,7 @@ public final class Calendoro extends Runtime {
          *
          * Creates a private link for someone outside the organization to share their calendar's free/busy time. The link is returned once.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.CalsyncCreateShareResponse calsyncCreateShare(Models.CalsyncCreateShareRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calendar-ai/shares", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncCreateShareResponse>() {});
@@ -17458,7 +18008,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists the outside colleagues invited to share their free/busy time with the caller.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncListSharesResponse calsyncListShares(CalsyncListSharesParams params, RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/shares", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncListSharesResponse>() {});
@@ -17511,7 +18061,7 @@ public final class Calendoro extends Runtime {
          *
          * Revokes the share and deletes the stored calendar address.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.Ok calsyncRevokeShare(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/calendar-ai/shares/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -17523,7 +18073,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets which of the caller's event types the colleague's busy time blocks.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.CalsyncShareDto calsyncUpdateShare(String id, Models.CalsyncUpdateShareRequest body, RequestOptions options) {
             return c.request("PATCH", "/v1/calendar-ai/shares/{id}", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncShareDto>() {});
@@ -17541,7 +18091,7 @@ public final class Calendoro extends Runtime {
          *
          * Marks a recurring meeting the caller organizes: when an occurrence lands on a conflict, it moves to the first time the caller and colleagues in the organization are free, within its policy, shortened if allowed.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.CalsyncSmartMeetingDto calsyncAddSmartMeeting(Models.CalsyncAddSmartMeetingRequest body, RequestOptions options) {
             return c.request("POST", "/v1/calendar-ai/smart-meetings", java.util.Map.of(), java.util.Map.of(), body, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncSmartMeetingDto>() {});
@@ -17553,7 +18103,7 @@ public final class Calendoro extends Runtime {
          *
          * The meeting stays where it is from now on.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:write` scope.
          */
         public Models.Ok calsyncDeleteSmartMeeting(String id, RequestOptions options) {
             return c.request("DELETE", "/v1/calendar-ai/smart-meetings/{id}", java.util.Map.of("id", id), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.Ok>() {});
@@ -17578,7 +18128,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists recurring meetings the caller organizes that move themselves off conflicts.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `availability:read` scope.
          */
         public Models.CalsyncListSmartMeetingsResponse calsyncListSmartMeetings(CalsyncListSmartMeetingsParams params, RequestOptions options) {
             return c.request("GET", "/v1/calendar-ai/smart-meetings", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.CalsyncListSmartMeetingsResponse>() {});
@@ -17876,7 +18426,7 @@ public final class Calendoro extends Runtime {
          *
          * Lists every team with its parent and how many people it has directly and with its sub-teams.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `teams:read` scope.
          */
         public Models.ParityListTeamTreeResponse parityListTeamTree(ParityListTeamTreeParams params, RequestOptions options) {
             return c.request("GET", "/v1/parity/teams", java.util.Map.of(), params == null ? java.util.Map.of() : params.toQuery(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityListTeamTreeResponse>() {});
@@ -17893,7 +18443,7 @@ public final class Calendoro extends Runtime {
          *
          * Sets a team's parent and whether its event types also draw on the members of its sub-teams. Refuses loops.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `teams:write` scope.
          */
         public Models.ParityTeamNodeDto parityPutTeamParent(String id, Models.ParityPutTeamParentRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/teams/{id}/parent", java.util.Map.of("id", id), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTeamNodeDto>() {});
@@ -17941,7 +18491,7 @@ public final class Calendoro extends Runtime {
          *
          * Returns a short-lived message the caller sends the bot to link their account.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParityTelegramCodeDto parityCreateTelegramCode(RequestOptions options) {
             return c.request("POST", "/v1/parity/telegram/code", java.util.Map.of(), java.util.Map.of(), null, true, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTelegramCodeDto>() {});
@@ -17953,7 +18503,7 @@ public final class Calendoro extends Runtime {
          *
          * Removes the bot, its webhook and everyone's links.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParityTelegramDto parityDeleteTelegram(RequestOptions options) {
             return c.request("DELETE", "/v1/parity/telegram", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTelegramDto>() {});
@@ -17965,7 +18515,7 @@ public final class Calendoro extends Runtime {
          *
          * Says whether the organization has a bot and whether the caller has linked their Telegram account.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:read` scope.
          */
         public Models.ParityTelegramDto parityGetTelegram(RequestOptions options) {
             return c.request("GET", "/v1/parity/telegram", java.util.Map.of(), java.util.Map.of(), null, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTelegramDto>() {});
@@ -17977,7 +18527,7 @@ public final class Calendoro extends Runtime {
          *
          * Registers the webhook with a secret, then stores the bot token encrypted.
          *
-         * Needs a user session; API keys and OAuth tokens are refused.
+         * Needs a session, or an API key or OAuth token with the `integrations:write` scope.
          */
         public Models.ParityTelegramDto parityPutTelegram(Models.ParityPutTelegramRequest body, RequestOptions options) {
             return c.request("PUT", "/v1/parity/telegram", java.util.Map.of(), java.util.Map.of(), body, false, options, new com.fasterxml.jackson.core.type.TypeReference<Models.ParityTelegramDto>() {});

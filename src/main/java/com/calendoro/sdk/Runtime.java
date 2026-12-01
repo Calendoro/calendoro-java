@@ -38,7 +38,7 @@ public class Runtime {
     @SuppressWarnings("unchecked")
     public abstract static class Config<B extends Config<B>> {
         String token;
-        String baseUrl = "https://api.calendoro.app";
+        String baseUrl = "https://api.calendoro.com";
         Duration timeout = Duration.ofSeconds(30);
         int maxRetries = 2;
         HttpClient http;
